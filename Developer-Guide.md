@@ -8,14 +8,29 @@ All notes and insights are welcome regardless of the technical level in the emul
 
 
 ## Basilisk II
-Basilisk II
+
+Basilisk II Source Code Overview
+* TODO
+
+Basilisk II technical document
 
 * [Basilisk II original technical manual, Christian Bauer](http://basilisk.cebix.net/TECH)
-* [QEMU, a Fast and Portable Dynamic Translator, Fabrice Bellard](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)
 * [Technical details of sheep_net module in Linux, Ricky Zhang](https://github.com/cebix/macemu/blob/master/BasiliskII/src/Unix/Linux/NetDriver/README.md)
 
 ## SheepShaver
 SheepShaver
+
+## Emulation
+
+68K instruction set and architecture
+* TODO
+
+Power PC instruction set and architecture
+* TODO
+
+Dynamic Binary Translation
+* [QEMU, a Fast and Portable Dynamic Translator, Fabrice Bellard](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)
+
 
 ## External Resource
 * [macemu upstream Git repo](https://github.com/cebix/macemu)
