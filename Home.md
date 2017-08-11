@@ -10,13 +10,13 @@ All notes and insights are welcome regardless of the technical level in the emul
 ## Basilisk II
 Basilisk II
 
-* (Basilisk II original technical manual written by Christian Bauer) [http://basilisk.cebix.net/TECH]
-* (Technical details of sheep_net module in Linux)[https://github.com/cebix/macemu/blob/master/BasiliskII/src/Unix/Linux/NetDriver/README.md]
+* [Basilisk II original technical manual written by Christian Bauer] (http://basilisk.cebix.net/TECH)
+* [Technical details of sheep_net module in Linux](https://github.com/cebix/macemu/blob/master/BasiliskII/src/Unix/Linux/NetDriver/README.md)
 
 ## SheepShaver
 SheepShaver
 
 ## External Resource
-* [https://github.com/cebix/macemu macemu upstream Git repo]
-* [http://www.emaculation.com/forum/ emaculation forum]
+* [macemu upstream Git repo](https://github.com/cebix/macemu)
+* [emaculation forum](http://www.emaculation.com/forum/)
 
