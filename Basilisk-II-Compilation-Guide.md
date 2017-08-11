@@ -5,7 +5,9 @@
 ## Power PC Mac 10.4 tiger
 I personally tested this in my Apple iBook Laptop 14.1
 * Requisite
-** Use Macport build git, gcc, sdl and gtk2
+
+    - Use Macport build git, gcc, sdl and gtk2
+
 TODO fill in more details.
 
 # Linux
@@ -15,7 +17,8 @@ TODO fill in more details.
 I personally tested this in my Fedora 26 box.
 
 * Requisite
-** sdl and gtk2 library
+
+  - Get sdl and gtk2 develop library from Fedora repo
 
 * Configure
 ```bash
