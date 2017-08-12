@@ -1,10 +1,10 @@
 # Welcome to the Macemu Wiki
 
-This is developer guide for macemu project Basilisk II and SheepShaver. It intends to serve as centralized place for Macintosh enthusiast to share their finding and knowledge in Motorola 68K and IBM Power PC emulation.
+This is the developer guide for macemu project Basilisk II and SheepShaver. It is intended to serve as a centralized place for Macintosh enthusiasts to share their findings and knowledge of Motorola 68K and IBM Power PC emulation.
 
-Both Basilisk II and SheepShaver doesn’t have a decent technical documentation. Especially SheepShaver, unless you dig very deep in the code or search on Internet, you have no clue what guest CPU it tries to emulate. It posed serious problem for keeping it running in future.
+Neither Basilisk II nor SheepShaver have good technical documentation. For example, with SheepShaver, unless you dig very deep into the code or search on the Internet, you have no clue what guest CPU it is trying to emulate. This posed a serious problem for maintaining these emulators in the future.
 
-All notes and insights are welcome regardless of the technical level in the emulation topic. We believe everyone knows a little bit here and there. But given enough time and people involvement, we will have a bigger and better picture of what is going on inside Basilisk II and SheepShaver.
+All notes and insights are welcome, regardless of the level of technical knowledge. We believe that everyone knows a little bit here and there. Given enough time and involvement from the community, we will gain a bigger and better picture of what is going on inside Basilisk II and SheepShaver.
 
 
 ## Basilisk II
