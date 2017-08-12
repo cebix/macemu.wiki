@@ -23,10 +23,14 @@ Basilisk II technical document
 ## Emulation
 
 68K instruction set and architecture
-* TODO
+* [Motorola M68000 Family Programmer's Reference Manual](http://www.nxp.com/docs/en/reference-manual/M68000PRM.pdf)
+* [Assembly Language Programming for the 68000 Family](http://dev-docs.atariforge.org/files/Asm_Lang_Prog_68K_Family.pdf)
 
 Power PC instruction set and architecture
 * TODO
+
+Macintosh OS
+* Inside Macintosh Volume VI. This books provides details in System 7.
 
 Dynamic Binary Translation
 * [QEMU, a Fast and Portable Dynamic Translator, Fabrice Bellard](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)
