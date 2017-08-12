@@ -6,44 +6,44 @@ The common codes which are independent from OS are placed under parent folder ma
 
 | Parent Folder    |  Notes | 
 |------------------|--------| 
-| adb.cpp          |        | 
+| adb.cpp          | ADB emulation (mouse/keyboard)       | 
 | AmigaOS          |        | 
-| audio.cpp        |        | 
+| audio.cpp        | Audio support       | 
 | BeOS             |        | 
-| cdrom.cpp        |        | 
+| cdrom.cpp        | CD-ROM driver       | 
 | CrossPlatform    |        | 
-| disk.cpp         |        | 
+| disk.cpp         | Generic disk driver       | 
 | dummy            | A template folder for porting BII to different OS       | 
 | emul_op.cpp      |        | 
-| ether.cpp        |        | 
+| ether.cpp        | Ethernet device driver       | 
 | extfs.cpp        | Share file system from host OS       | 
 | include          |        | 
 | macos_util.cpp   |        | 
-| MacOSX           |        | 
+| MacOSX           | The UI of preference editor for Mac OS X written in Cocoa UI framework. But this is dead in modern Mac OS X. gtk and X windows works for modern Mac OS X.       | 
 | main.cpp         |        | 
-| native_cpu       |        | 
+| native_cpu       | For host runs under 68K CPU       | 
 | pict.c           |        | 
 | powerrom_cpu     |        | 
-| prefs.cpp        |        | 
-| prefs_items.cpp  |        | 
-| rom_patches.cpp  |        | 
-| rsrc_patches.cpp |        | 
-| scsi.cpp         |        | 
-| SDL              |        | 
-| serial.cpp       |        | 
+| prefs.cpp        | Preferences handling       | 
+| prefs_items.cpp  | Common preferences items       | 
+| rom_patches.cpp  | Rom patches       | 
+| rsrc_patches.cpp | Resource patches        | 
+| scsi.cpp         | SCSI Manager       | 
+| SDL              | Use SDL to handle Audio and Video in cross platform        | 
+| serial.cpp       | Serial device driver       | 
 | slirp            | slirp cross-platform virtual networking module from QEMU. Current code is not 64bi clean      | 
 | slot_rom.cpp     |        | 
-| sony.cpp         |        | 
-| timer.cpp        |        | 
-| uae_cpu          |        | 
+| sony.cpp         | Replacement .Sony driver (floppy drives)        | 
+| timer.cpp        | Time Manager       | 
+| uae_cpu          | Core emulation.        | 
 | Unix             | *nix OS dependent folder        | 
-| user_strings.cpp |        | 
-| video.cpp        |        | 
-| Windows          |        | 
-| xpram.cpp        |        | 
+| user_strings.cpp | Common localizable strings       | 
+| video.cpp        | Video/graphics emulation       | 
+| Windows          | Windows OS dependent folder        | 
+| xpram.cpp        | XPRAM handling       | 
 
 
-The following is the list of files under macemu/BasiliskII/src folder.
+The following is the complete list of files under macemu/BasiliskII/src folder.
 
 | File                                                                |  Notes | 
 |---------------------------------------------------------------------|--------| 
