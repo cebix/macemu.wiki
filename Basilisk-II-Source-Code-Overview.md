@@ -1,8 +1,8 @@
 ## Source Code Structure
 
-Basilisk II Source code is organized by operating system **independent** and operating system **dependent**.
+Basilisk II Source code is organized into sections that are operating system **independent** and operating system **dependent**.
 
-The common codes which are independent from OS are placed under parent folder macemu/BasiliskII/src. Each operating system dependent has their own folder. See the parent folder notes:
+The OS-independent code is placed under the folder `macemu/BasiliskII/src`. OS-dependent code is under its own sub-folder, named after the OS. See below:
 
 | Parent Folder    |  Notes | 
 |------------------|--------| 
