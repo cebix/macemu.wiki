@@ -21,7 +21,7 @@ I personally tested this in 2013 Intel iMac up to Sierra 10.12
 cd macemu/BasiliskII/src/Unix/
 make clean
 NO_CONFIGURE=1 ./autogen.sh
-./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --enable-jit-compiler --with-x --with-gtk
+./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk
 make -j 32
 ```
 
@@ -57,7 +57,7 @@ I personally tested this.
 cd macemu/BasiliskII/src/Unix/
 make clean
 NO_CONFIGURE=1 ./autogen.sh
-./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --enable-jit-compiler --with-x --with-gtk
+./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk
 make -j 32
 ```
 
