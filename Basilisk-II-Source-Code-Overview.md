@@ -13,7 +13,7 @@ The following is the list of files under macemu/BasiliskII/src folder.
 | CrossPlatform/vm_alloc.h                                            |        | 
 | CrossPlatform/vm_alloc.cpp                                          |        | 
 | adb.cpp                                                             |        | 
-| native_cpu                                                          |        | 
+| native_cpu                                                          | When run BII under host system is 68K CPU       | 
 | native_cpu/cpu_emulation.h                                          |        | 
 | MacOSX                                                              |        | 
 | MacOSX/AudioDevice.h                                                |        | 
