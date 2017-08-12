@@ -1,5 +1,48 @@
 ## Source Code Structure
 
+Basilisk II Source code is organized by operating system **independent** and operating system **dependent**.
+
+The common codes which are independent from OS are placed under parent folder macemu/BasiliskII/src. Each operating system dependent has their own folder. See the parent folder notes:
+
+| Parent Folder    |  Notes | 
+|------------------|--------| 
+| adb.cpp          |        | 
+| AmigaOS          |        | 
+| audio.cpp        |        | 
+| BeOS             |        | 
+| cdrom.cpp        |        | 
+| CrossPlatform    |        | 
+| disk.cpp         |        | 
+| dummy            | A template folder for porting BII to different OS       | 
+| emul_op.cpp      |        | 
+| ether.cpp        |        | 
+| extfs.cpp        | Share file system from host OS       | 
+| include          |        | 
+| macos_util.cpp   |        | 
+| MacOSX           |        | 
+| main.cpp         |        | 
+| native_cpu       |        | 
+| pict.c           |        | 
+| powerrom_cpu     |        | 
+| prefs.cpp        |        | 
+| prefs_items.cpp  |        | 
+| rom_patches.cpp  |        | 
+| rsrc_patches.cpp |        | 
+| scsi.cpp         |        | 
+| SDL              |        | 
+| serial.cpp       |        | 
+| slirp            | slirp cross-platform virtual networking module from QEMU. Current code is not 64bi clean      | 
+| slot_rom.cpp     |        | 
+| sony.cpp         |        | 
+| timer.cpp        |        | 
+| uae_cpu          |        | 
+| Unix             | *nix OS dependent folder        | 
+| user_strings.cpp |        | 
+| video.cpp        |        | 
+| Windows          |        | 
+| xpram.cpp        |        | 
+
+
 The following is the list of files under macemu/BasiliskII/src folder.
 
 | File                                                                |  Notes | 
@@ -476,4 +519,3 @@ The following is the list of files under macemu/BasiliskII/src folder.
 | rsrc_patches.cpp                                                    |        | 
 | disk.cpp                                                            |        | 
 | xpram.cpp                                                           |        | 
-
