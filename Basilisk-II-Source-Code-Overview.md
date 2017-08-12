@@ -393,7 +393,7 @@ The following is the list of files under macemu/BasiliskII/src folder.
 | BeOS/sys_beos.cpp                                                   |        | 
 | BeOS/audio_beos.cpp                                                 |        | 
 | emul_op.cpp                                                         |        | 
-| Unix                                                                |        | 
+| Unix                                                                | Linux, Mac OS X and FreeBSD operating system dependent        | 
 | Unix/user_strings_unix.cpp                                          |        | 
 | Unix/tunconfig                                                      |        | 
 | Unix/timer_unix.cpp                                                 |        | 
@@ -416,7 +416,7 @@ The following is the list of files under macemu/BasiliskII/src folder.
 | Unix/install-sh                                                     |        | 
 | Unix/video_x.cpp                                                    |        | 
 | Unix/Linux                                                          |        | 
-| Unix/Linux/NetDriver                                                |        | 
+| Unix/Linux/NetDriver                                                | Linux virtual networking sheep_net module       | 
 | Unix/Linux/NetDriver/config.h                                       |        | 
 | Unix/Linux/NetDriver/README.md                                      |        | 
 | Unix/Linux/NetDriver/sheep_net.c                                    |        | 
@@ -463,7 +463,7 @@ The following is the list of files under macemu/BasiliskII/src folder.
 | Unix/xpram_unix.cpp                                                 |        | 
 | Unix/strlcpy.c                                                      |        | 
 | Unix/sysdeps.h                                                      |        | 
-| Unix/main_unix.cpp                                                  |        | 
+| Unix/main_unix.cpp                                                  | main entry function for *nix OS       | 
 | Unix/tinyxml2.h                                                     |        | 
 | Unix/mkinstalldirs                                                  |        | 
 | Unix/bincue_unix.cpp                                                |        | 
