@@ -25,17 +25,21 @@ Basilisk II technical document
 
 ## Emulation
 
-68K instruction set and architecture
+**68K instruction set and architecture**
 * [Motorola M68000 Family Programmer's Reference Manual](http://www.nxp.com/docs/en/reference-manual/M68000PRM.pdf)
 * [Assembly Language Programming for the 68000 Family](http://dev-docs.atariforge.org/files/Asm_Lang_Prog_68K_Family.pdf)
 
-Power PC instruction set and architecture
+**Power PC instruction set and architecture**
 * TODO
 
-Macintosh OS
+**Macintosh OS Internals**
 * Inside Macintosh Volume VI. This books provides details in System 7.
 
-Dynamic Binary Translation
+**Emulation and Virtualization in general**
+* [A Youtube video explains how emulation works](https://www.youtube.com/watch?v=QIUVSD3yqqE&feature=youtu.be&t=4m23s)
+
+
+**Dynamic Binary Translation**
 * [QEMU, a Fast and Portable Dynamic Translator, Fabrice Bellard](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)
 
 * [Porting the QEMU virtualization software to MINIX 3, Erik van der Kouwe.](http:/www.minix3.org/theses/kouwe-qemu.pdf) Note Section 2 Virtualization provides a good survey on virtualization and binary translation.
