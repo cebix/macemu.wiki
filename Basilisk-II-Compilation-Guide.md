@@ -2,7 +2,7 @@
 
 According to the source code in Basilisk II, it targets for 68K, PPC and Intel CPU host platform and also supports Linux, Mac and Windows.
 
-I believe unless it got corporation supports there is no way to maintain such broad matrix. Please feel free to extend this page and add your own process.
+I believe unless the project receives support from a corporation there is no way to continue to maintain such a broad platform base. Please feel free to extend this page and add your own build process.
 
 # Mac OS X
 
