@@ -13,7 +13,8 @@ All notes and insights are welcome, regardless of the level of technical knowled
 * [Overview](Basilisk-II-Source-Code-Overview)
 
 **Basilisk II Emulation**
-* TODO
+* [CPU Core Emulation Analysis](Basilisk-II-Core-Emulation-Analysis)
+* [Peripheral Hardware Emulation Analysis](Basilisk-II-Peripheral-Hardware-Emulation-Analysis)
 
 **Basilisk II technical document**
 * [Basilisk II original technical manual, Christian Bauer](http://basilisk.cebix.net/TECH)
