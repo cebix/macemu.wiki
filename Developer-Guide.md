@@ -38,7 +38,9 @@ Macintosh OS
 Dynamic Binary Translation
 * [QEMU, a Fast and Portable Dynamic Translator, Fabrice Bellard](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)
 
-* [Porting the QEMU virtualization software to MINIX 3, Erik van der Kouwe](http:/www.minix3.org/theses/kouwe-qemu.pdf). Note Section 2 Virtualization provides a good survey on virtualization and binary translation.
+* [Porting the QEMU virtualization software to MINIX 3, Erik van der Kouwe.](http:/www.minix3.org/theses/kouwe-qemu.pdf) Note Section 2 Virtualization provides a good survey on virtualization and binary translation.
+
+* [QEMU Tiny Code Generator technical doc.](http://wiki.qemu.org/Documentation/TCG) Note this design is **not** employed in Basilisk II emulation core.
 
 ## External Resource
 * [macemu upstream Git repo](https://github.com/cebix/macemu)
