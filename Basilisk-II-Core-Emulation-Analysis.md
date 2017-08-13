@@ -9,7 +9,7 @@ If it is on the Internet it must be true.
 
 Basilisk II CPU emulation was first started by Christian Bauer. From the initial source code, it has an original root from another M68k Amiga emulation project called [UAE](https://en.wikipedia.org/wiki/UAE_(emulator)). By performing diff between early commit set **2bebaceabc7646d** in macemu git repo and [UAE v0.8.10 source code](https://sourceforge.net/projects/uae-archive/files/source%20code/), we can find that the files build68k.c, cpuopti.c, gencpu.c and table68k are almost identical. For further reading on UAE, you can go to UAE People Section in [WinUAE documentation](http://www.vware.at/winuaehelp/).
 
-From code commit history, Gwénolé Beauchesne is the key contributor on CPU emulation. He added JIT translation (a.k.a dynamic binary translation) to speed up emulation. TODO...
+From code commit history, Gwénolé Beauchesne is the key contributor to Basilisk II CPU emulation. He added JIT translation (a.k.a dynamic binary translation) to speed up emulation. TODO...
 
 ## Source Code
 For non-M68k CPU emulation, the source code is under **src/uae_cpu** folder.'
