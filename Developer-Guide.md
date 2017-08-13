@@ -12,7 +12,7 @@ All notes and insights are welcome, regardless of the level of technical knowled
 **Basilisk II Source Code Structure**
 * [Overview](Basilisk-II-Source-Code-Overview)
 
-**Basilisk II Emulation Core**
+**Basilisk II Emulation**
 * TODO
 
 **Basilisk II technical document**
