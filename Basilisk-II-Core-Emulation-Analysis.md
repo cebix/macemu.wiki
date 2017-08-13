@@ -3,7 +3,8 @@ Emulation core refers to M68k CPU guest instruction translate into non-M68k CPU 
 ## History
 
 ```
-The fact described below is purely based on: If it is on the Internet it must be true.
+The fact described below is purely based on: 
+If it is on the Internet it must be true.
 ```
 
 Basilisk II CPU emulation was first started by Christian Bauer. From the initial source code, it has an original root from another M68k Amiga emulation project called [UAE](https://en.wikipedia.org/wiki/UAE_(emulator)). Gwénolé Beauchesne later added JIT translation (a.k.a dynamic binary translation) to speed up emulation.
