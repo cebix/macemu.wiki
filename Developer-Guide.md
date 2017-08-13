@@ -38,6 +38,7 @@ Macintosh OS
 Dynamic Binary Translation
 * [QEMU, a Fast and Portable Dynamic Translator, Fabrice Bellard](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)
 
+*[Porting the QEMU virtualization software to MINIX 3, Erik van der Kouwe](http:/www.minix3.org/theses/kouwe-qemu.pdf). Note Section 2 Virtualization provides a good survey on virtualization and binary translation.
 
 ## External Resource
 * [macemu upstream Git repo](https://github.com/cebix/macemu)
