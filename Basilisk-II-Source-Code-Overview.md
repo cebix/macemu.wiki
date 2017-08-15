@@ -107,7 +107,7 @@ The following is the complete list of files under macemu/BasiliskII/src folder.
 | CrossPlatform/vm_alloc.cpp                                          |        |
 | CrossPlatform/vm_alloc.h                                            |        |
 | disk.cpp                                                            |        |
-| dummy                                                               |        |
+| dummy                                                               | Template folder for new platform port      |
 | dummy/audio_dummy.cpp                                               |        |
 | dummy/clip_dummy.cpp                                                |        |
 | dummy/ether_dummy.cpp                                               |        |
@@ -287,7 +287,7 @@ The following is the complete list of files under macemu/BasiliskII/src folder.
 | slot_rom.cpp                                                        |        |
 | sony.cpp                                                            |        |
 | timer.cpp                                                           |        |
-| uae_cpu                                                             |        |
+| uae_cpu                                                             | M68k CPU emulation folder        |
 | uae_cpu/basilisk_glue.cpp                                           |        |
 | uae_cpu/build68k.c                                                  |        |
 | uae_cpu/compiler                                                    |        |
@@ -412,7 +412,7 @@ The following is the complete list of files under macemu/BasiliskII/src folder.
 | Unix/vhd_unix.cpp                                                   |        |
 | Unix/video_x.cpp                                                    |        |
 | Unix/xpram_unix.cpp                                                 |        |
-| user_strings.cpp                                                    |        |
+| user_strings.cpp                                                    | message string externalization       |
 | video.cpp                                                           |        |
 | Windows                                                             |        |
 | Windows/b2ether                                                     |        |
