@@ -3,7 +3,7 @@ Table of Contents
 
    * [Introduction](#introduction)
    * [Basilisk II](#basilisk-ii)
-      * [Basilisk II Source Code Structure](#basilisk-ii-source-code-structure)
+      * [Basilisk II Source Code](#basilisk-ii-source-code)
       * [Basilisk II Emulation**](#basilisk-ii-emulation)
       * [Basilisk II technical document](#basilisk-ii-technical-document)
    * [SheepShaver](#sheepshaver)
@@ -26,8 +26,9 @@ All notes and insights are welcome, regardless of the level of technical knowled
 
 # Basilisk II
 
-## Basilisk II Source Code Structure
-* [Overview](Basilisk-II-Source-Code-Overview)
+## Basilisk II Source Code
+* [Structure Overview](Basilisk-II-Source-Code-Overview)
+* [Compilation Guide](Basilisk-II-Compilation-Guide)
 
 ## Basilisk II Emulation
 * [CPU Core Emulation Analysis](Basilisk-II-Core-Emulation-Analysis)
