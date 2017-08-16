@@ -40,7 +40,7 @@ The first one is from the host OS point of view. Emulation program such as Basil
 
 For 32 bit CPU, CPU in theory can access up to 2^32 byte (4GB) virtual memory. 64 bit CPU can access address space far more than you can imagine. However, it doesn’t mean application can use whatever virtual address. This usually depends on CPU architecture and host OS implementation. For example, 32 bit Linux by default put aside lower 3GB for user space and upper 1GB for kernel space [1].
 
-The second perspective is from the guest Macintosh OS point of view. In theory, guest OS doesn’t know if it runs under a physical M68k CPU or an emulated CPU provided by BII. Therefore BII needs to provide address mapping between guest OS and BII user space memory.
+The second perspective is from the guest Macintosh OS point of view. In theory, guest OS doesn’t know if it runs under a physical M68k CPU or an emulated CPU provided by BII. Therefore BII needs to provide memory address mapping between guest OS and BII user space memory in host OS when executing translated instruction.
 
 According to wikipedia page on M68k series CPU[2], only 68030 or above M68k series CPU has built-in Paged MMU. In addition, Apple added virtual memory features to System 7.
 
