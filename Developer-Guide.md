@@ -1,4 +1,4 @@
-# Welcome to the Macemu Wiki
+# Introduction
 
 This is the developer guide for macemu project Basilisk II and SheepShaver. It is intended to serve as a centralized place for Macintosh enthusiasts to share their findings and knowledge of Motorola 68K and IBM Power PC emulation.
 
@@ -7,42 +7,42 @@ Neither Basilisk II nor SheepShaver have good technical documentation. For examp
 All notes and insights are welcome, regardless of the level of technical knowledge. We believe that everyone knows a little bit here and there. Given enough time and involvement from the community, we will gain a bigger and better picture of what is going on inside Basilisk II and SheepShaver.
 
 
-## Basilisk II
+# Basilisk II
 
-**Basilisk II Source Code Structure**
+## Basilisk II Source Code Structure
 * [Overview](Basilisk-II-Source-Code-Overview)
 
-**Basilisk II Emulation**
+## Basilisk II Emulation**
 * [CPU Core Emulation Analysis](Basilisk-II-Core-Emulation-Analysis)
 * [Peripheral Hardware Emulation Analysis](Basilisk-II-Peripheral-Hardware-Emulation-Analysis)
 
-**Basilisk II technical document**
+## Basilisk II technical document
 * [Basilisk II original technical manual, Christian Bauer](http://basilisk.cebix.net/TECH)
 * [Technical details of sheep_net module in Linux, Ricky Zhang](https://github.com/cebix/macemu/blob/master/BasiliskII/src/Unix/Linux/NetDriver/README.md)
 
-## SheepShaver
+# SheepShaver
 * TODO
 
-## Emulation
+# Emulation
 
-**68K instruction set and architecture**
+## 68K instruction set and architecture
 * [Motorola M68000 Family Programmer's Reference Manual](http://www.nxp.com/docs/en/reference-manual/M68000PRM.pdf)
 * [Assembly Language Programming for the 68000 Family](http://dev-docs.atariforge.org/files/Asm_Lang_Prog_68K_Family.pdf)
 
-**Power PC instruction set and architecture**
+## Power PC instruction set and architecture
 * TODO
 
-**Macintosh OS Internals**
+## Macintosh OS Internals
 * Inside Macintosh Volume VI. This books provides details in System 7.
 
-**Emulation and Virtualization in general**
+## Emulation and Virtualization in general
 * [A Youtube video explains how emulation works](https://www.youtube.com/watch?v=QIUVSD3yqqE&feature=youtu.be&t=4m23s)
 
-**Dynamic Binary Translation**
+## Dynamic Binary Translation
 * [QEMU, a Fast and Portable Dynamic Translator, Fabrice Bellard](https://www.usenix.org/legacy/event/usenix05/tech/freenix/full_papers/bellard/bellard.pdf)
 * [Porting the QEMU virtualization software to MINIX 3, Erik van der Kouwe.](http:/www.minix3.org/theses/kouwe-qemu.pdf) Note Section 2 Virtualization provides a good survey on virtualization and binary translation.
 * [QEMU Tiny Code Generator technical doc.](http://wiki.qemu.org/Documentation/TCG) Note this design is **not** employed in Basilisk II emulation core.
 
-## External Resource
+# External Resource
 * [macemu upstream Git repo](https://github.com/cebix/macemu)
 * [emaculation forum](http://www.emaculation.com/forum/)
