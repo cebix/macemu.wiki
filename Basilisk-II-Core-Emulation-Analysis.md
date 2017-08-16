@@ -48,7 +48,7 @@ TODO -- investigate if BII emulate PMMU. Try to enable virtual memory in memory 
 
 
 ## Direct Addressing
-This addressing is for native M68k CPU.
+TODO
 
 ## Real Addressing
 TODO
