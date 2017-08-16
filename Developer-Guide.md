@@ -5,7 +5,7 @@ Table of Contents
    * [Basilisk II](#basilisk-ii)
       * [Basilisk II Source Code](#basilisk-ii-source-code)
       * [Basilisk II Emulation](#basilisk-ii-emulation)
-      * [Basilisk II technical document](#basilisk-ii-technical-document)
+      * [Basilisk II Technical Document](#basilisk-ii-technical-document)
    * [SheepShaver](#sheepshaver)
    * [Emulation](#emulation)
       * [68K instruction set and architecture](#68k-instruction-set-and-architecture)
@@ -34,7 +34,7 @@ All notes and insights are welcome, regardless of the level of technical knowled
 * [CPU Core Emulation Analysis](Basilisk-II-Core-Emulation-Analysis)
 * [Peripheral Hardware Emulation Analysis](Basilisk-II-Peripheral-Hardware-Emulation-Analysis)
 
-## Basilisk II technical document
+## Basilisk II Technical Document
 * [Basilisk II original technical manual, Christian Bauer](http://basilisk.cebix.net/TECH)
 * [Technical details of sheep_net module in Linux, Ricky Zhang](https://github.com/cebix/macemu/blob/master/BasiliskII/src/Unix/Linux/NetDriver/README.md)
 
