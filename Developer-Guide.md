@@ -4,7 +4,7 @@ Table of Contents
    * [Introduction](#introduction)
    * [Basilisk II](#basilisk-ii)
       * [Basilisk II Source Code](#basilisk-ii-source-code)
-      * [Basilisk II Emulation**](#basilisk-ii-emulation)
+      * [Basilisk II Emulation](#basilisk-ii-emulation)
       * [Basilisk II technical document](#basilisk-ii-technical-document)
    * [SheepShaver](#sheepshaver)
    * [Emulation](#emulation)
