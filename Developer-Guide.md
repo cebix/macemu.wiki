@@ -29,7 +29,7 @@ All notes and insights are welcome, regardless of the level of technical knowled
 ## Basilisk II Source Code Structure
 * [Overview](Basilisk-II-Source-Code-Overview)
 
-## Basilisk II Emulation**
+## Basilisk II Emulation
 * [CPU Core Emulation Analysis](Basilisk-II-Core-Emulation-Analysis)
 * [Peripheral Hardware Emulation Analysis](Basilisk-II-Peripheral-Hardware-Emulation-Analysis)
 
