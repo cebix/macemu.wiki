@@ -13,7 +13,7 @@ Table of Contents
    * [Bibliography](#bibliography)
 
 
-"Emulation core" refers to the logic of translating M68k CPU guest instructions into non-M68k CPU host instructions (Intel X86, AMD64, ARM and PPC). Besides CPU core emulation, we have a [separate page](Basilisk-II-Peripheral-Hardware-Emulation-Analysis) to describe 68k Macintosh peripheral hardware emulation such as timer, ethernet, audio and etc. The majority of emulation analysis is based on the study under AMD64 Linux host. But it should apply to different host architecture and host operating system.
+"Emulation core" refers to the logic of translating M68k CPU guest instructions into non-M68k CPU host instructions (Intel X86, AMD64, ARM and PPC). Besides CPU core emulation, we have a [separate page](Basilisk-II-Peripheral-Hardware-Emulation-Analysis) to describe 68k Macintosh peripheral hardware emulation such as timer, ethernet, audio and etc. The majority of the following emulation analysis is based on the study of an AMD64 Linux host, but it should apply to different host architectures and operating systems.
 
 # History
 
@@ -36,15 +36,15 @@ TODO -- overview of Glue/Adapter, UAE CPU, FPU and JIT.
 ## Background
 There are two different perspectives in terms of memory addressing in emulation. 
 
-The first one is from the host OS point of view. Emulation program such as Basilisk II runs as an application at ring 3 user space. Majority modern host CPU, such as Intel x86, AMD 64, PPC and ARM nowadays builds with MMU, which may provide segmentation and paging. Majority modern host OS such as Linux, Mac OS X and Windows uses virtual address, instead of physical address.
+The first one is from the host OS point of view. An emulation program such as Basilisk II runs as an application at ring 3 user space. The majority of modern host CPUs, such as Intel x86, AMD 64, PPC and ARM nowadays, contain an MMU, which may provide segmentation and paging. The majority of modern host OSes such as Linux, Mac OS X and Windows use virtual addressing, instead of direct physical addressing of memory.
 
-For 32 bit CPU, CPU in theory can access up to 2^32 byte (4GB) virtual memory. 64 bit CPU can access address space far more than you can imagine. However, it doesn’t mean application can use whatever virtual address. This usually depends on CPU architecture and host OS implementation. For example, 32 bit Linux by default put aside lower 3GB for user space and upper 1GB for kernel space **[1]**.
+For 32 bit CPUs, the CPU in theory can access up to 2^32 byte (4GB) virtual memory. A 64 bit CPU can access a larger memory space than you can imagine. However, it doesn’t mean that applications can use an arbitrary virtual address. This usually depends on CPU architecture and host OS implementation. For example, 32 bit Linux by default  will put aside the lower 3GB for user space and the upper 1GB for kernel space **[1]**.
 
-The second perspective is from the guest Macintosh OS point of view. In theory, guest OS doesn’t know if it runs under a physical M68k CPU or an emulated CPU provided by BII. Therefore BII needs to provide memory address mapping between guest OS and BII user space memory in host OS when executing translated instruction.
+The second perspective is from the guest Macintosh OS point of view. In theory, the guest OS doesn’t know if it is running under a physical M68k CPU or an emulated CPU provided by BII. Therefore, BII needs to provide memory address mapping between the guest OS and BII's user space memory in the host OS when executing translated instructions.
 
-According to wikipedia page on M68k series CPU **[2]**, only 68030 or above M68k series CPU has built-in Paged MMU. In addition, Apple added virtual memory features to System 7. TODO -- investigate if BII emulate PMMU. Try to enable virtual memory in memory manger under control panel.
+According to the Wikipedia page on M68k series CPUs **[2]**, only 68030 or above M68k series CPU have a built-in Paged MMU. In addition, Apple added virtual memory features to System 7. TODO -- investigate if BII emulates the PMMU. Try to enable virtual memory in memory manager under control panel.
 
-In terms of address mapping provided by BII emulation, there are three different types: direct addressing, real addressing and virtual addressing. By default, GNU automake tools determine the proper addressing mapping for you. But if you know what they really are, you can override it by configure option **enable-addressing** with direct, real and banks. (Note that banks option refers to virtual addressing). You can also see the addressing mode after running configure:
+In terms of the address mapping provided by Basilisk II, there are three different types: direct addressing, real addressing and virtual addressing. By default, the GNU automake tools determine the proper addressing mapping strategy for you. If you know better than the automatic detection, you can override it by passing the `enable-addressing` option to the `./configure` script. It accepts the options `direct`, `real` and `banks`. (Note that the `banks` option refers to virtual addressing). You can also see the addressing mode after running `./configure`:
 
 ```bash
 ...
