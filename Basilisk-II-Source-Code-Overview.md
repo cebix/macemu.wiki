@@ -11,7 +11,7 @@ The OS-independent code is placed under the folder `macemu/BasiliskII/src`. OS-d
 | audio.cpp        | Audio support       | 
 | BeOS             |        | 
 | cdrom.cpp        | CD-ROM driver       | 
-| CrossPlatform    |        | 
+| CrossPlatform    | Platform independent functions including video and virtual memory allocation   | 
 | disk.cpp         | Generic disk driver       | 
 | dummy            | A template folder for porting BII to different OS       | 
 | emul_op.cpp      |        | 
@@ -104,7 +104,7 @@ The following is the complete list of files under macemu/BasiliskII/src folder.
 | CrossPlatform/video_blit.cpp                                        |        |
 | CrossPlatform/video_blit.h                                          |        |
 | CrossPlatform/video_vosf.h                                          |        |
-| CrossPlatform/vm_alloc.cpp                                          |        |
+| CrossPlatform/vm_alloc.cpp                                          | Wrapper to various virtual memory allocation schemes       |
 | CrossPlatform/vm_alloc.h                                            |        |
 | disk.cpp                                                            |        |
 | dummy                                                               | Template folder for new platform port      |
