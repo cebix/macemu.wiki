@@ -96,7 +96,7 @@ In the end, configure script uses test result to determine that
 - If didn’t support page zero mapping and is able to do VOSF, it uses direct addressing.
 - Otherwise, it uses memory banks a.k.a virtual addressing.
 
-```configure.ac
+```bash
 if [[ "x$WANT_NATIVE_M68K" = "xyes" ]]; then
   ADDRESSING_MODE="real"
 else
