@@ -5,6 +5,7 @@ Table of Contents
    * [Source Code](#source-code)
    * [Addressing](#addressing)
       * [Background](#background)
+      * [Addressing Strategy Selection](#addressing-strategy-selection)
       * [Direct Addressing](#direct-addressing)
       * [Real Addressing](#real-addressing)
       * [Virtual Addressing](#virtual-addressing)
@@ -52,6 +53,94 @@ Assembly optimizations ................. : x86-64
 Addressing mode ........................ : direct
 Bad memory access recovery type ........ : siginfo
 ...
+```
+## Addressing Strategy Selection
+
+It is interesting to analyze configure.ac script to figure out how to determine addressing strategy programmatically. The key selection logic depends on several OS platform tests.
+
+1. Check if OS supports **VOSF** a.k.a Video on Segmentation Fault (Regarding to the technical details of **VOSF**, please refer to  **[3]**). Whether it supports VOSF or not is determined by another condition that whether OS supports segmentation fault signal handler. This relies on several compilation test in **src/CrossPlatform** folder controlled by macro. As long as any of test below is passed under Linux/Mac OS X, it will set variable **CAN_VOSF** as ‘yes’.
+```C
+/*Test 1: Check if OS supports extended signal handlers via asm*/
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
+#define HAVE_ASM_UCONTEXT 1
+#define HAVE_SIGINFO_T 1
+#define CONFIGURE_TEST_SIGSEGV_RECOVERY
+#include "../CrossPlatform/vm_alloc.cpp"
+#include "../CrossPlatform/sigsegv.cpp"
+
+
+/*Test 2: Check if OS supports extended signal handlers*/
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
+#define HAVE_SIGINFO_T 1
+#define CONFIGURE_TEST_SIGSEGV_RECOVERY
+#include "../CrossPlatform/vm_alloc.cpp"
+#include "../CrossPlatform/sigsegv.cpp"
+
+
+/*Test 3: Check if OS supports the hack*/
+#define HAVE_SIGCONTEXT_SUBTERFUGE 1
+#define CONFIGURE_TEST_SIGSEGV_RECOVERY
+#include "../CrossPlatform/vm_alloc.cpp"
+#include "../CrossPlatform/sigsegv.cpp"
+```
+
+2. Check if OS allow page zero mapping in user space or related page zero hack. Due to NULL pointer deference security concern, by default modern Linux kernel has disabled page zero mapping. But Mac OS X still support this.
+
+In the end, configure script uses test result to determine that
+- If native M68k CPU, it uses real addressing.
+- If support page zero mapping and is able to do VOSF, it uses real addressing.
+- If didn’t support page zero mapping and is able to do VOSF, it uses direct addressing.
+- Otherwise, it uses memory banks a.k.a virtual addressing.
+
+```configure.ac
+if [[ "x$WANT_NATIVE_M68K" = "xyes" ]]; then
+  ADDRESSING_MODE="real"
+else
+  ADDRESSING_MODE=""
+  AC_MSG_CHECKING([for the addressing mode to use])
+  for am in $ADDRESSING_TEST_ORDER; do
+    case $am in
+    real)
+      dnl Requires ability to mmap() Low Memory globals
+      if [[ "x$ac_cv_can_map_lm$ac_cv_pagezero_hack" = "xnono" ]]; then 
+        continue
+      fi   
+      dnl Requires VOSF screen updates
+      if [[ "x$CAN_VOSF" = "xno" ]]; then 
+        continue
+      fi   
+      dnl Real addressing will probably work.
+      ADDRESSING_MODE="real"
+      WANT_VOSF=yes dnl we can use VOSF and we need it actually
+      DEFINES="$DEFINES -DREAL_ADDRESSING"
+      if [[ "x$ac_cv_pagezero_hack" = "xyes" ]]; then 
+        BLESS=Darwin/lowmem
+        LDFLAGS="$LDFLAGS -pagezero_size 0x2000"
+      fi   
+      break
+      ;;   
+    direct)
+      dnl Requires VOSF screen updates
+      if [[ "x$CAN_VOSF" = "xyes" ]]; then 
+        ADDRESSING_MODE="direct"
+        WANT_VOSF=yes dnl we can use VOSF and we need it actually
+        DEFINES="$DEFINES -DDIRECT_ADDRESSING"
+        break
+      fi   
+      ;;   
+    banks)
+      dnl Default addressing mode
+      ADDRESSING_MODE="memory banks"
+      break
+      ;;   
+    *)   
+      AC_MSG_ERROR([Internal configure.in script error for $am addressing mode])
+    esac 
+  done 
 ```
 
 ## Direct Addressing
