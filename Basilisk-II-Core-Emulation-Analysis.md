@@ -199,7 +199,7 @@ The mapping of direct addressing between host and guest is simple and efficient.
 
 Host: RAM starts at whatever return address from vm_acquire_mac function. Let’s denote it as **RAMBaseHost**. ROM starts at **RAMBaseHost** + **RAMSize**. 
 
-Guest: RAM starts at 0. ROM starts at RAMSIZE
+Guest: RAM starts at 0. ROM starts at **RAMSIZE**.
 
 As you can easily tell, the mapping between host and guest is to apply a fixed difference -- **RAMBaseHost**.  In my test, I found that Linux 64 and Linux ARMv7 uses direct addressing. You can run pmap command on BasiliskII process to confirm code analysis with actual memory usage at runtime.
 
