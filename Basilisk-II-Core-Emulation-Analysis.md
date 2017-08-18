@@ -217,7 +217,7 @@ ramsize 1073741824
 000000007a1ef000   2920K rw---   [ anon ]
 ```
 
-One side note: , as user space program, the text segment of BasiliskII is mapped above 0x70000000. The trick is done it by linking script **[5]** defined in src/Unix/ldscripts. See `-T` option in linking.
+One side note: as user space program, the text segment of BasiliskII is mapped above 0x70000000. The trick is done by linker script **[5]** defined in src/Unix/ldscripts folder. See `-T` option in linking.
 
 ```bash
 ...
