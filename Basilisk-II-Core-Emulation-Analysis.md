@@ -28,12 +28,12 @@ If it is on the Internet it must be true.
 
 Basilisk II CPU emulation was first started by Christian Bauer. From the initial source code, it has an original root from another M68k Amiga emulation project called [UAE](https://en.wikipedia.org/wiki/UAE_(emulator)). By performing a diff between early commit set **2bebaceabc7646d** in macemu git repo and [UAE v0.8.10 source code](https://sourceforge.net/projects/uae-archive/files/source%20code/), we find that the files build68k.c, cpuopti.c, gencpu.c and table68k are nearly identical to those in UAE. For further reading on UAE, you can view the UAE People Section in the [WinUAE documentation](http://www.vware.at/winuaehelp/).
 
-Based on the commit history, Gwénolé Beauchesne is the key contributor to Basilisk II CPU emulation. He added JIT translation (a.k.a dynamic binary translation) to speed up emulation. TODO -- come back when read JIT code.
+Based on the commit history, Gwénolé Beauchesne is the key contributor to Basilisk II CPU emulation. He added JIT translation (a.k.a dynamic binary translation) to speed up emulation. **TODO** -- Add more when read JIT code.
 
 # Source Code
 For non-M68k CPU emulation, the source code is under **src/uae_cpu** folder.'
 
-TODO -- overview of Glue/Adapter, UAE CPU, FPU and JIT.
+**TODO** -- Add overview of Glue/Adapter, UAE CPU, FPU and JIT.
 
 # Addressing
 
@@ -46,7 +46,7 @@ For 32 bit CPUs, the CPU in theory can access up to 2^32 bytes (4GB) virtual mem
 
 The second perspective is from the guest Macintosh OS point of view. In theory, the guest OS doesn’t know if it is running under a physical M68k CPU or an emulated CPU provided by BII. Therefore, BII needs to provide memory address mapping between the guest OS and BII's user space memory in the host OS when executing translated instructions.
 
-According to the Wikipedia page on M68k series CPUs **[2]**, only 68030 or above M68k series CPU have a built-in Paged MMU. In addition, Apple added virtual memory features to System 7. TODO -- investigate if BII emulates the PMMU. Try to enable virtual memory in memory manager under control panel.
+According to the Wikipedia page on M68k series CPUs **[2]**, only 68030 or above M68k series CPU have a built-in Paged MMU. In addition, Apple added virtual memory features to System 7. **TODO** -- Investigate if BII emulates the PMMU. Try to enable virtual memory in memory manager under control panel.
 
 In terms of the address mapping provided by Basilisk II, there are three different types: direct addressing, real addressing and virtual addressing. By default, the GNU automake tools determine the proper addressing mapping strategy for you. If you know better than the automatic detection, you can override it by passing the `enable-addressing` option to the `./configure` script. It accepts the options `direct`, `real` and `banks`. (Note that the `banks` option refers to virtual addressing). You can also see the addressing mode after running `./configure`:
 
@@ -204,16 +204,16 @@ Guest: RAM starts at 0. ROM starts at **RAMSIZE**.
 As you can easily tell, the mapping between host and guest is to apply a fixed difference -- **RAMBaseHost**.  In my test, I found that Linux 64 and Linux ARMv7 uses direct addressing. You can run pmap command on BasiliskII process to confirm code analysis with actual memory usage at runtime.
 
 ## Real Addressing
-TODO
+**TODO**
 
 ## Virtual Addressing
-TODO
+**TODO**
 
 # Static Analysis
-TODO
+**TODO**
 
 # Dynamic Analysis
-TODO
+**TODO**
 
 # Bibliography
 1. [Virtual Memory and Linux](http://events.linuxfoundation.org/sites/events/files/slides/elc_2016_mem_0.pdf)
