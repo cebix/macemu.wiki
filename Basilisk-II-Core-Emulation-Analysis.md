@@ -201,7 +201,29 @@ Host: RAM starts at whatever return address from vm_acquire_mac function. Let’
 
 Guest: RAM starts at 0. ROM starts at **RAMSIZE**.
 
-As you can easily tell, the mapping between host and guest is to apply a fixed difference -- **RAMBaseHost**.  In my test, I found that Linux 64 and Linux ARMv7 uses direct addressing. You can run pmap command on BasiliskII process to confirm code analysis with actual memory usage at runtime.
+As you can easily tell, the mapping between host and guest is to apply a fixed difference -- **RAMBaseHost**.  In my test, I found that Linux 64 and Linux ARMv7 uses direct addressing. You can run pmap command on BasiliskII process to confirm code analysis with actual memory usage at runtime. In my BII’s preference, 1GB RAM is specified. According to pmap, 1GB memory is allocated with read/write flag starting at virtual address 0x10000000.
+
+```bash
+[Ricky@gtx Unix]$ cat ~/.basilisk_ii_prefs | grep ramsize
+ramsize 1073741824
+[Ricky@gtx Unix]$ ps -A | grep BasiliskII
+27151 pts/1    00:00:01 BasiliskII
+[Ricky@gtx Unix]$ pmap 27151
+27151:   ./BasiliskII
+0000000010000000 1048640K rw---   [ anon ]
+0000000050010000   1896K r----   [ anon ]
+0000000078000000   2160K rwx-- BasiliskII
+000000007821c000    544K rwx--   [ anon ]
+000000007a1ef000   2920K rw---   [ anon ]
+```
+
+One side note: , as user space program, the text segment of BasiliskII is mapped above 0x70000000. The trick is done it by linking script **[5]** defined in src/Unix/ldscripts. See `-T` option in linking.
+
+```bash
+...
+g++ -o BasiliskII -Wl,-T,ldscripts/linux-x86_64.ld 	obj/main.o obj/prefs.o obj/prefs_items.o obj/sys_unix.o obj/rom_patches.o …
+...
+```
 
 ## Real Addressing
 **TODO**
@@ -220,3 +242,4 @@ As you can easily tell, the mapping between host and guest is to apply a fixed d
 1. [Motorola_68000_series#Feature_map](https://en.wikipedia.org/wiki/Motorola_68000_series#Feature_map)
 1. [Explanation on VOSF from Basilisk II devel mailing list](https://sourceforge.net/p/basilisk/mailman/basilisk-devel/thread/8E7D143E-0438-4C86-AE9A-E05FAE9F989F%40gmail.com/#msg35959418)
 1. [Linux mmap function](http://man7.org/linux/man-pages/man2/mmap.2.html)
+1. [Linker Script Guide](http://www.emprog.com/support/documentation/thunderbench-Linker-Script-guide.pdf)
