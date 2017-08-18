@@ -39,7 +39,7 @@ There are two different perspectives in terms of memory addressing in emulation.
 
 The first one is from the host OS point of view. An emulation program such as Basilisk II runs as an application at ring 3 user space. The majority of modern host CPUs, such as Intel x86, AMD 64, PPC and ARM nowadays, contain an MMU, which may provide segmentation and paging. The majority of modern host OSes such as Linux, Mac OS X and Windows use virtual addressing, instead of direct physical addressing of memory.
 
-For 32 bit CPUs, the CPU in theory can access up to 2^32 byte (4GB) virtual memory. A 64 bit CPU can access a larger memory space than you can imagine. However, it doesn’t mean that applications can use an arbitrary virtual address. This usually depends on CPU architecture and host OS implementation. For example, 32 bit Linux by default  will put aside the lower 3GB for user space and the upper 1GB for kernel space **[1]**.
+For 32 bit CPUs, the CPU in theory can access up to 2^32 bytes (4GB) virtual memory. A 64 bit CPU can access a larger memory space than you can imagine. However, it doesn’t mean that applications can use an arbitrary virtual address. This usually depends on CPU architecture and host OS implementation. For example, 32 bit Linux by default  will put aside the lower 3GB for user space and the upper 1GB for kernel space **[1]**.
 
 The second perspective is from the guest Macintosh OS point of view. In theory, the guest OS doesn’t know if it is running under a physical M68k CPU or an emulated CPU provided by BII. Therefore, BII needs to provide memory address mapping between the guest OS and BII's user space memory in the host OS when executing translated instructions.
 
@@ -56,7 +56,7 @@ Bad memory access recovery type ........ : siginfo
 ```
 ## Addressing Strategy Selection
 
-It is interesting to analyze configure.ac script to figure out how to determine addressing strategy programmatically. The key selection logic depends on several OS platform tests.
+It is interesting to analyze the `configure.ac` script to figure out how the optimal addressing strategy is automatically determined. The selection logic depends on several tests of the host OS and platform.
 
 1. Check if OS supports **VOSF** a.k.a Video on Segmentation Fault (Regarding to the technical details of **VOSF**, please refer to  **[3]**). Whether it supports VOSF or not is determined by another condition that whether OS supports segmentation fault signal handler. This relies on several compilation test in **src/CrossPlatform** folder controlled by macro. As long as any of test below is passed under Linux/Mac OS X, it will set variable **CAN_VOSF** as ‘yes’.
 ```C
@@ -88,12 +88,12 @@ It is interesting to analyze configure.ac script to figure out how to determine 
 #include "../CrossPlatform/sigsegv.cpp"
 ```
 
-2. Check if OS allow page zero mapping in user space or related page zero hack. Due to NULL pointer deference security concern, by default modern Linux kernel has disabled page zero mapping. But Mac OS X still support this.
+2. Check if the OS allows page zero mapping in user space or another related page zero hack. Due to NULL pointer deference [security concern](https://utcc.utoronto.ca/~cks/space/blog/linux/KernelPageZeroProblem), by default the modern Linux kernel has disabled page zero mapping. But Mac OS X still supports this.
 
-In the end, configure script uses test result to determine that
+In the end, the configure script uses the result of the tests:
 - If native M68k CPU, it uses real addressing.
-- If support page zero mapping and is able to do VOSF, it uses real addressing.
-- If didn’t support page zero mapping and is able to do VOSF, it uses direct addressing.
+- If page zero mapping is supported and the host is able to do VOSF, it uses real addressing.
+- If page zero mapping is _not_ supported, but it is able to do VOSF, it uses direct addressing.
 - Otherwise, it uses memory banks a.k.a virtual addressing.
 
 ```bash
@@ -161,4 +161,4 @@ TODO
 # Bibliography
 1. [Virtual Memory and Linux](http://events.linuxfoundation.org/sites/events/files/slides/elc_2016_mem_0.pdf)
 1. [Motorola_68000_series#Feature_map](https://en.wikipedia.org/wiki/Motorola_68000_series#Feature_map)
-1. [Explanation on VOSF  from Basilisk II devel mailing list](https://sourceforge.net/p/basilisk/mailman/basilisk-devel/thread/8E7D143E-0438-4C86-AE9A-E05FAE9F989F%40gmail.com/#msg35959418)
+1. [Explanation on VOSF from Basilisk II devel mailing list](https://sourceforge.net/p/basilisk/mailman/basilisk-devel/thread/8E7D143E-0438-4C86-AE9A-E05FAE9F989F%40gmail.com/#msg35959418)
