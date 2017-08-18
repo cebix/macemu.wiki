@@ -143,8 +143,62 @@ else
   done 
 ```
 
+## Common Data Structure and Utilities
+
+Common data structure defined in src/uae_cpu/cpu_emulation.h
+```C
+// RAM and ROM pointers
+uint32 RAMBaseMac = 0;		// RAM base (Mac address space) gb-- initializer is important
+uint8 *RAMBaseHost;			// RAM base (host address space)
+uint32 RAMSize;				// Size of RAM
+uint32 ROMBaseMac;			// ROM base (Mac address space)
+uint8 *ROMBaseHost;			// ROM base (host address space)
+uint32 ROMSize;				// Size of ROM
+```
+
+Common utilities functions defined in src/uae_cpu/cpu_emulation.h
+```C
+static inline uint32 ReadMacInt32(uint32 addr) {return get_long(addr);}
+static inline uint32 ReadMacInt16(uint32 addr) {return get_word(addr);}
+static inline uint32 ReadMacInt8(uint32 addr) {return get_byte(addr);}
+static inline void WriteMacInt32(uint32 addr, uint32 l) {put_long(addr, l);}
+static inline void WriteMacInt16(uint32 addr, uint32 w) {put_word(addr, w);}
+static inline void WriteMacInt8(uint32 addr, uint32 b) {put_byte(addr, b);}
+static inline uint8 *Mac2HostAddr(uint32 addr) {return get_real_address(addr);}
+static inline uint32 Host2MacAddr(uint8 *addr) {return get_virtual_address(addr);}
+
+static inline void *Mac_memset(uint32 addr, int c, size_t n) {return memset(Mac2HostAddr(addr), c, n);}
+static inline void *Mac2Host_memcpy(void *dest, uint32 src, size_t n) {return memcpy(dest, Mac2HostAddr(src), n);}
+static inline void *Host2Mac_memcpy(uint32 dest, const void *src, size_t n) {return memcpy(Mac2HostAddr(dest), src, n);}
+static inline void *Mac2Mac_memcpy(uint32 dest, uint32 src, size_t n) {return memcpy(Mac2HostAddr(dest), Mac2HostAddr(src), n);}
+```
+
 ## Direct Addressing
-TODO
+
+### Host memory pre-allocation function
+This allocates memory in host OS for guest OS's RAM and ROM.
+
+**TODO** -- Change the following into sequence diagram later.
+```bash
+vm_acuqire_mac(RAMSize + 0x100000)  -- why ROM size only 1MB 0x100000?
+=> 
+vm_acquire(size, VM_MAP_DEFAULT | VM_MAP_32BIT) -- from CrossPlatform VM allocator wrapper.
+=> 
+vm_acquire calls on OS specific user space memory allocation function and setup read/write flag.
+```
+
+For example, in Linux vm_acquire function calls mmap **[4]** to map /dev/zero file to the starting address 0x10000000 (NOTE: virtual address of host OS starts at 256MB) with specific size. This creates chunks of pre-initialized memory in host OS. Then vm_acquire calls mprotect to specify allocated virtual memory with with read/write permission.
+
+
+### Mapping
+
+The mapping of direct addressing between host and guest is simple and efficient.
+
+Host: RAM starts at whatever return address from vm_acquire_mac function. Let’s denote it as **RAMBaseHost**. ROM starts at **RAMBaseHost** + **RAMSize**. 
+
+Guest: RAM starts at 0. ROM starts at RAMSIZE
+
+As you can easily tell, the mapping between host and guest is to apply a fixed difference -- **RAMBaseHost**.  In my test, I found that Linux 64 and Linux ARMv7 uses direct addressing. You can run pmap command on BasiliskII process to confirm code analysis with actual memory usage at runtime.
 
 ## Real Addressing
 TODO
@@ -162,3 +216,5 @@ TODO
 1. [Virtual Memory and Linux](http://events.linuxfoundation.org/sites/events/files/slides/elc_2016_mem_0.pdf)
 1. [Motorola_68000_series#Feature_map](https://en.wikipedia.org/wiki/Motorola_68000_series#Feature_map)
 1. [Explanation on VOSF from Basilisk II devel mailing list](https://sourceforge.net/p/basilisk/mailman/basilisk-devel/thread/8E7D143E-0438-4C86-AE9A-E05FAE9F989F%40gmail.com/#msg35959418)
+1. [Linux mmap function](http://man7.org/linux/man-pages/man2/mmap.2.html)
+
