@@ -1,18 +1,21 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [History](#history)
    * [Source Code](#source-code)
    * [Addressing](#addressing)
       * [Background](#background)
       * [Addressing Strategy Selection](#addressing-strategy-selection)
+      * [Common Data Structure and Utilities](#common-data-structure-and-utilities)
       * [Direct Addressing](#direct-addressing)
+         * [Host memory pre-allocation function](#host-memory-pre-allocation-function)
+         * [Mapping](#mapping)
       * [Real Addressing](#real-addressing)
       * [Virtual Addressing](#virtual-addressing)
    * [Static Analysis](#static-analysis)
    * [Dynamic Analysis](#dynamic-analysis)
    * [Bibliography](#bibliography)
-
 
 "Emulation core" refers to the logic of translating M68k CPU guest instructions into non-M68k CPU host instructions (Intel X86, AMD64, ARM and PPC). Besides CPU core emulation, we have a [separate page](Basilisk-II-Peripheral-Hardware-Emulation-Analysis) to describe 68k Macintosh peripheral hardware emulation such as timer, ethernet, audio and etc. The majority of the following emulation analysis is based on the study of an AMD64 Linux host, but it should apply to different host architectures and operating systems.
 
@@ -217,4 +220,3 @@ TODO
 1. [Motorola_68000_series#Feature_map](https://en.wikipedia.org/wiki/Motorola_68000_series#Feature_map)
 1. [Explanation on VOSF from Basilisk II devel mailing list](https://sourceforge.net/p/basilisk/mailman/basilisk-devel/thread/8E7D143E-0438-4C86-AE9A-E05FAE9F989F%40gmail.com/#msg35959418)
 1. [Linux mmap function](http://man7.org/linux/man-pages/man2/mmap.2.html)
-
