@@ -247,7 +247,7 @@ vm_acquire_fixed calls on OS specific user space memory allocation function and 
 
 
 ### Mapping in real addressing
-Compared to direct addressing, real addressing is very straightforward with zero overhead in turns of address translation. The address in guest CPU maps to the same address in the host CPU. There is no address mapping is needed.
+Compared to direct addressing, real addressing is very straightforward with zero overhead in terms of address translation. The address in guest CPU maps to the same address in the host CPU. There is no address mapping is needed.
 
 Native M68k CPU can use real addressing. But just for fun, let’s do an experiment to trick Basilisk II into real addressing mode under modern Linux host.
 
@@ -262,7 +262,7 @@ Secondly, run configure
 ./configure --enable-sdl-video --enable-sdl-audio --disable-jit-compiler --with-x --with-gtk --enable-addressing=real
 ```
 
-However, it shows that the addressing uses memory_banks, instead. We already know that Linux can use VOSF. So it must be test that set `$ac_cv_can_map_lm` variable failed. I extract the test file from `configure.ac`
+However, it shows that the addressing uses memory_banks, instead. We already know that Linux can use VOSF. So it must be test that set `$ac_cv_can_map_lm` variable failed. I extract the test program from `configure.ac`
 
 ```C
   /* confdefs.h */
@@ -371,14 +371,14 @@ However, it shows that the addressing uses memory_banks, instead. We already kno
       vm_exit(); exit(0);
     }
 ```
-Run the following to test. I got an illegal instruction error, instead of segfault.
+Run the following to compile and execute the test program. I got an illegal instruction error, instead of segfault.
 
 ```bash
 g++ -o conftest -g -O2 -I/usr/include/SDL -D_GNU_SOURCE=1 -D_REENTRANT    conftest.cpp -lm -lrt -lrt  -lSDL -lpthread
 ./conftest
 Illegal instruction (core dumped)
 ```
-Here is  the more interesting finding. I run gdb and found that it failed at `lm[0] = ‘z’`. After disassembling the binary, I found that it is GCC optimization's fault.
+Here is the more interesting finding. I run gdb and found that it failed at `lm[0] = ‘z’`. After disassembling the binary, I found that it is GCC optimization's fault.
 
 ```assembly
 .text:00000000004006C0                 call    _Z16vm_acquire_fixedPvmi ; vm_acquire_fixed(void *,ulong,int)
@@ -389,7 +389,7 @@ Here is  the more interesting finding. I run gdb and found that it failed at `lm
 
 ```
 
-GCC thought that since it is NULL pointer, there is no point to do anything. That’s why you see `ud2` undefined instruction, which raise invalid opcode exception.
+GCC thought that since `lm` is a NULL pointer, there is no point to do assignment. That’s why you see `ud2` undefined instruction, which raise an invalid opcode exception.
 
 If you remove `-O2` optimization flag in compilation, you will get a successful run.
 
@@ -418,7 +418,7 @@ Here is the assembly from non-optimization binary:
 .text:0000000000400ABB                 mov     rax, [rbp+var_8]
 
 ```
-Therefore, to workaround this you need to add compile flag as `-O0`
+Therefore, to workaround this you need to add compile flag as `-O0`.
 
 ```bash
 CFLAGS=-O0;CPPFLAGS=-O0 ./configure --enable-sdl-video --enable-sdl-audio --disable-jit-compiler --with-x --with-gtk --enable-addressing=real
@@ -442,7 +442,7 @@ Build and run BasiliskII in real mode
 0000000040435000   1896K r----   [ anon ]
 ```
 
-Finally, we can make it access to page zero with proper workaround.
+Finally, BasiliskII can run in real addressing mode with a workaround.
 
 
 ## Virtual Addressing
