@@ -226,7 +226,222 @@ g++ -o BasiliskII -Wl,-T,ldscripts/linux-x86_64.ld 	obj/main.o obj/prefs.o obj/p
 ```
 
 ## Real Addressing
-**TODO**
+
+### Host memory pre-allocation function
+
+Real addressing requires host CPU to access host memory from 0x0000 to 0x2000. As mentioned above, for security reason modern Linux has disabled accessing page zero
+
+This allocates memory in host OS for guest OS's RAM and ROM in contiguous location:
+
+**TODO** -- Change the following into sequence diagram later.
+
+```bash
+vm_acquire_mac_fixed(0, RAMSize + 0x100000)
+=>
+vm_acquire_fixed(addr, size, VM_MAP_DEFAULT | VM_MAP_32BIT)
+=>
+vm_acquire_fixed calls on OS specific user space memory allocation function and setup read/write flag.
+```
+
+
+### Mapping
+Compared to direct addressing, real addressing is very straightforward with zero overhead in turns of address translation. The address in guest CPU maps to the same address in the host CPU. There is no address mapping is needed.
+
+Native M68k CPU can use real addressing. But just for fun, let’s do an experiment to trick Basilisk II into real addressing mode under modern Linux host.
+
+First, we explicitly set `vm.mmap_min_addr` to 0 by sysctl in Linux so that we can use paging zero in user space.
+
+```bash
+[root@gtx vm]# echo 0 > /proc/sys/vm/mmap_min_addr 
+```
+
+Secondly, run configure
+```bash
+./configure --enable-sdl-video --enable-sdl-audio --disable-jit-compiler --with-x --with-gtk --enable-addressing=real
+```
+
+However, it shows that the addressing uses memory_banks, instead. We already know that Linux can use VOSF. So it must be test that set `$ac_cv_can_map_lm` variable failed. I extract the test file from `configure.ac`
+
+```C
+  /* confdefs.h */
+ #define PACKAGE_NAME "Basilisk II"
+ #define PACKAGE_TARNAME "BasiliskII"
+ #define PACKAGE_VERSION "1.0"
+ #define PACKAGE_STRING "Basilisk II 1.0"
+ #define PACKAGE_BUGREPORT "Christian.Bauer@uni-mainz.de"
+ #define PACKAGE_URL ""
+ #define STDC_HEADERS 1
+ #define HAVE_SYS_TYPES_H 1
+ #define HAVE_SYS_STAT_H 1
+ #define HAVE_STDLIB_H 1
+ #define HAVE_STRING_H 1
+ #define HAVE_MEMORY_H 1
+ #define HAVE_STRINGS_H 1
+ #define HAVE_INTTYPES_H 1
+ #define HAVE_STDINT_H 1
+ #define HAVE_UNISTD_H 1
+ #define __EXTENSIONS__ 1
+ #define _ALL_SOURCE 1
+ #define _GNU_SOURCE 1
+ #define _POSIX_PTHREAD_SEMANTICS 1
+ #define _TANDEM_SOURCE 1
+ #define PACKAGE "Basilisk II"
+ #define VERSION "1.0"
+ #define HAVE_LIBRT 1
+ #define HAVE_LIBRT 1
+ #define HAVE_LIBM 1
+ #define HAVE_PTHREADS 1
+ #define HAVE_PTHREAD_COND_INIT 1
+ #define HAVE_PTHREAD_CANCEL 1
+ #define HAVE_PTHREAD_TESTCANCEL 1
+ #define HAVE_PTHREAD_MUTEXATTR_SETPROTOCOL 1
+ #define HAVE_PTHREAD_MUTEXATTR_SETTYPE 1
+ #define HAVE_PTHREAD_MUTEXATTR_SETPSHARED 1
+ #define HAVE_SEM_INIT 1
+ #define ENABLE_GTK 1
+ #define STDC_HEADERS 1
+ #define HAVE_STDLIB_H 1
+ #define HAVE_STDINT_H 1
+ #define HAVE_UNISTD_H 1
+ #define HAVE_FCNTL_H 1
+ #define HAVE_SYS_TYPES_H 1
+ #define HAVE_SYS_TIME_H 1
+ #define HAVE_SYS_MMAN_H 1
+ #define HAVE_READLINE_READLINE_H 1
+ #define HAVE_READLINE_HISTORY_H 1
+ #define HAVE_SYS_SOCKET_H 1
+ #define HAVE_SYS_IOCTL_H 1
+ #define HAVE_SYS_BITYPES_H 1
+ #define HAVE_SYS_WAIT_H 1
+ #define HAVE_SYS_POLL_H 1
+ #define HAVE_SYS_SELECT_H 1
+ #define HAVE_ARPA_INET_H 1
+ #define HAVE_LINUX_IF_H 1
+ #define HAVE_LINUX_IF_TUN_H 1
+ #define HAVE_NET_IF_H 1
+ #define SIZEOF_SHORT 2
+ #define SIZEOF_INT 4
+ #define SIZEOF_LONG 8
+ #define SIZEOF_LONG_LONG 8
+ #define SIZEOF_FLOAT 4
+ #define SIZEOF_DOUBLE 8
+ #define SIZEOF_LONG_DOUBLE 16
+ #define SIZEOF_VOID_P 8
+ #define HAVE_LOFF_T 1
+ #define HAVE_CADDR_T 1
+ #define RETSIGTYPE void
+ #define TIME_WITH_SYS_TIME 1
+ #define HAVE_STRDUP 1
+ #define HAVE_STRERROR 1
+ #define HAVE_CFMAKERAW 1
+ #define HAVE_CLOCK_GETTIME 1
+ #define HAVE_TIMER_CREATE 1
+ #define HAVE_SIGACTION 1
+ #define HAVE_SIGNAL 1
+ #define HAVE_MMAP 1
+ #define HAVE_MPROTECT 1
+ #define HAVE_MUNMAP 1
+ #define HAVE_POLL 1
+ #define HAVE_INET_ATON 1
+ #define HAVE_STRINGS_H 1
+ #define HAVE_SYS_STAT_H 1
+ #define HAVE_PTY_H 1
+ #define HAVE_VHANGUP 1
+ #define HAVE_SLIRP 1
+ #define USE_SDL 1
+ #define USE_SDL_VIDEO 1
+ #define USE_SDL_AUDIO 1
+ #define ENABLE_TUNTAP 1
+ #define HAVE_MMAP_VM 1
+ #define HAVE_MMAP_ANON 1
+ #define HAVE_MMAP_ANONYMOUS 1
+ #define HAVE_MMAP_VM 1
+ /* end confdefs.h.  */
+   
+#include "/home/Ricky/repo/github/macemu/BasiliskII/src/CrossPlatform/vm_alloc.cpp"
+#include <stdio.h>
+    int main(void) { /* returns 0 if we could map the lowmem globals */
+      volatile char * lm = 0; 
+      if (vm_init() < 0) exit(1);
+      if (vm_acquire_fixed(0, 0x2000) < 0) exit(1);
+      lm[0] = 'z'; 
+      if (vm_release((char *)lm, 0x2000) < 0) exit(1);
+      vm_exit(); exit(0);
+    }
+```
+Run the following to test run. I got illegal instruction error, instead of segfault.
+
+```bash
+g++ -o conftest -g -O2 -I/usr/include/SDL -D_GNU_SOURCE=1 -D_REENTRANT    conftest.cpp -lm -lrt -lrt  -lSDL -lpthread
+./conftest
+Illegal instruction (core dumped)
+```
+Here is  the more interesting finding. I run gdb and found that it failed at `lm[0] = ‘z’`. After disassembling the binary, I found that it is GCC optimizations fault.
+
+```assembly
+.text:00000000004006C0                 call    _Z16vm_acquire_fixedPvmi ; vm_acquire_fixed(void *,ulong,int)
+.text:00000000004006C5                 test    eax, eax
+.text:00000000004006C7                 js      short loc_4006D3
+.text:00000000004006C9                 mov     byte ptr ds:0, 0
+.text:00000000004006D1                 ud2
+
+```
+
+GCC thought that since it is NULL pointer, there is no point to do anything. That’s why you use `ud2` instruction.
+
+If you remove `-O2` optimization flag in compilation, you will get a successful run.
+
+```bash
+g++ -o conftest -g -I/usr/include/SDL -D_GNU_SOURCE=1 -D_REENTRANT    conftest.cpp -lm -lrt -lrt  -lSDL -lpthread
+./conftest
+```
+Here is the assembly from non-optimization binary:
+
+```assembly
+.text:0000000000400A8F loc_400A8F:                             ; CODE XREF: main+1Aj
+.text:0000000000400A8F                 mov     edx, 2
+.text:0000000000400A94                 mov     esi, 2000h
+.text:0000000000400A99                 mov     edi, 0
+.text:0000000000400A9E                 call    _Z16vm_acquire_fixedPvmi ; vm_acquire_fixed(void *,ulong,int)
+.text:0000000000400AA3                 shr     eax, 1Fh
+.text:0000000000400AA6                 test    al, al
+.text:0000000000400AA8                 jz      short loc_400AB4
+.text:0000000000400AAA                 mov     edi, 1          ; status
+.text:0000000000400AAF                 call    _exit
+.text:0000000000400AB4 ; ---------------------------------------------------------------------------
+.text:0000000000400AB4
+.text:0000000000400AB4 loc_400AB4:                             ; CODE XREF: main+3Fj
+.text:0000000000400AB4                 mov     rax, [rbp+var_8]
+.text:0000000000400AB8                 mov     byte ptr [rax], 7Ah ; Ricky comment - 7Ah is ‘z’ ASCII
+.text:0000000000400ABB                 mov     rax, [rbp+var_8]
+
+```
+Therefore, to workaround this you need to add compile flag as `-O0`
+
+```bash
+CFLAGS=-O0;CPPFLAGS=-O0 ./configure --enable-sdl-video --enable-sdl-audio --disable-jit-compiler --with-x --with-gtk --enable-addressing=real
+…
+Assembly optimizations ................. : x86-64
+Addressing mode ........................ : real
+Bad memory access recovery type ........ : siginfo
+
+
+...
+```
+
+Build and run BasiliskII in real mode
+```bash
+[Ricky@gtx zero_mem]$ ps -A | grep BasiliskII
+30607 pts/2    00:00:00 BasiliskII
+[Ricky@gtx zero_mem]$ pmap 30607
+30607:   ./BasiliskII
+0000000000000000 1048576K rw---   [ anon ]
+0000000040425000     64K rw---   [ anon ]
+0000000040435000   1896K r----   [ anon ]
+```
+
+Finally, we can make it access to page zero with proper workaround.
+
 
 ## Virtual Addressing
 **TODO**
