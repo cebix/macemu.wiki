@@ -371,14 +371,14 @@ However, it shows that the addressing uses memory_banks, instead. We already kno
       vm_exit(); exit(0);
     }
 ```
-Run the following to test run. I got illegal instruction error, instead of segfault.
+Run the following to test. I got an illegal instruction error, instead of segfault.
 
 ```bash
 g++ -o conftest -g -O2 -I/usr/include/SDL -D_GNU_SOURCE=1 -D_REENTRANT    conftest.cpp -lm -lrt -lrt  -lSDL -lpthread
 ./conftest
 Illegal instruction (core dumped)
 ```
-Here is  the more interesting finding. I run gdb and found that it failed at `lm[0] = ‘z’`. After disassembling the binary, I found that it is GCC optimizations fault.
+Here is  the more interesting finding. I run gdb and found that it failed at `lm[0] = ‘z’`. After disassembling the binary, I found that it is GCC optimization's fault.
 
 ```assembly
 .text:00000000004006C0                 call    _Z16vm_acquire_fixedPvmi ; vm_acquire_fixed(void *,ulong,int)
@@ -389,7 +389,7 @@ Here is  the more interesting finding. I run gdb and found that it failed at `lm
 
 ```
 
-GCC thought that since it is NULL pointer, there is no point to do anything. That’s why you use `ud2` instruction.
+GCC thought that since it is NULL pointer, there is no point to do anything. That’s why you see `ud2` undefined instruction, which raise invalid opcode exception.
 
 If you remove `-O2` optimization flag in compilation, you will get a successful run.
 
