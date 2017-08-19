@@ -9,9 +9,11 @@ Table of Contents
       * [Addressing Strategy Selection](#addressing-strategy-selection)
       * [Common Data Structure and Utilities](#common-data-structure-and-utilities)
       * [Direct Addressing](#direct-addressing)
-         * [Host memory pre-allocation function](#host-memory-pre-allocation-function)
-         * [Mapping](#mapping)
+         * [Host memory pre-allocation function in direct addressing](#host-memory-pre-allocation-function-in-direct-addressing)
+         * [Mapping in direct addressing](#mapping-in-direct-addressing)
       * [Real Addressing](#real-addressing)
+         * [Host memory pre-allocation function in real addressing](#host-memory-pre-allocation-function-in-real-addressing)
+         * [Mapping in real addressing](#mapping-in-real-addressing)
       * [Virtual Addressing](#virtual-addressing)
    * [Static Analysis](#static-analysis)
    * [Dynamic Analysis](#dynamic-analysis)
@@ -22,7 +24,7 @@ Table of Contents
 # History
 
 ```
-The facts described below are purely based on: 
+The facts described below are purely based on:
 If it is on the Internet it must be true.
 ```
 
@@ -38,7 +40,7 @@ For non-M68k CPU emulation, the source code is under **src/uae_cpu** folder.'
 # Addressing
 
 ## Background
-There are two different perspectives in terms of memory addressing in emulation. 
+There are two different perspectives in terms of memory addressing in emulation.
 
 The first one is from the host OS point of view. An emulation program such as Basilisk II runs as an application at ring 3 user space. The majority of modern host CPUs, such as Intel x86, AMD 64, PPC and ARM nowadays, contain an MMU, which may provide segmentation and paging. The majority of modern host OSes such as Linux, Mac OS X and Windows use virtual addressing, instead of direct physical addressing of memory.
 
@@ -109,18 +111,18 @@ else
     case $am in
     real)
       dnl Requires ability to mmap() Low Memory globals
-      if [[ "x$ac_cv_can_map_lm$ac_cv_pagezero_hack" = "xnono" ]]; then 
+      if [[ "x$ac_cv_can_map_lm$ac_cv_pagezero_hack" = "xnono" ]]; then
         continue
       fi   
       dnl Requires VOSF screen updates
-      if [[ "x$CAN_VOSF" = "xno" ]]; then 
+      if [[ "x$CAN_VOSF" = "xno" ]]; then
         continue
       fi   
       dnl Real addressing will probably work.
       ADDRESSING_MODE="real"
       WANT_VOSF=yes dnl we can use VOSF and we need it actually
       DEFINES="$DEFINES -DREAL_ADDRESSING"
-      if [[ "x$ac_cv_pagezero_hack" = "xyes" ]]; then 
+      if [[ "x$ac_cv_pagezero_hack" = "xyes" ]]; then
         BLESS=Darwin/lowmem
         LDFLAGS="$LDFLAGS -pagezero_size 0x2000"
       fi   
@@ -128,7 +130,7 @@ else
       ;;   
     direct)
       dnl Requires VOSF screen updates
-      if [[ "x$CAN_VOSF" = "xyes" ]]; then 
+      if [[ "x$CAN_VOSF" = "xyes" ]]; then
         ADDRESSING_MODE="direct"
         WANT_VOSF=yes dnl we can use VOSF and we need it actually
         DEFINES="$DEFINES -DDIRECT_ADDRESSING"
@@ -142,8 +144,8 @@ else
       ;;   
     *)   
       AC_MSG_ERROR([Internal configure.in script error for $am addressing mode])
-    esac 
-  done 
+    esac
+  done
 ```
 
 ## Common Data Structure and Utilities
@@ -178,26 +180,26 @@ static inline void *Mac2Mac_memcpy(uint32 dest, uint32 src, size_t n) {return me
 
 ## Direct Addressing
 
-### Host memory pre-allocation function
+### Host memory pre-allocation function in direct addressing
 This allocates memory in host OS for guest OS's RAM and ROM.
 
 **TODO** -- Change the following into sequence diagram later.
 ```bash
 vm_acuqire_mac(RAMSize + 0x100000)  -- why ROM size only 1MB 0x100000?
-=> 
+=>
 vm_acquire(size, VM_MAP_DEFAULT | VM_MAP_32BIT) -- from CrossPlatform VM allocator wrapper.
-=> 
+=>
 vm_acquire calls on OS specific user space memory allocation function and setup read/write flag.
 ```
 
 For example, in Linux vm_acquire function calls mmap **[4]** to map /dev/zero file to the starting address 0x10000000 (NOTE: virtual address of host OS starts at 256MB) with specific size. This creates chunks of pre-initialized memory in host OS. Then vm_acquire calls mprotect to specify allocated virtual memory with with read/write permission.
 
 
-### Mapping
+### Mapping in direct addressing
 
 The mapping of direct addressing between host and guest is simple and efficient.
 
-Host: RAM starts at whatever return address from vm_acquire_mac function. Let’s denote it as **RAMBaseHost**. ROM starts at **RAMBaseHost** + **RAMSize**. 
+Host: RAM starts at whatever return address from vm_acquire_mac function. Let’s denote it as **RAMBaseHost**. ROM starts at **RAMBaseHost** + **RAMSize**.
 
 Guest: RAM starts at 0. ROM starts at **RAMSIZE**.
 
@@ -227,7 +229,7 @@ g++ -o BasiliskII -Wl,-T,ldscripts/linux-x86_64.ld 	obj/main.o obj/prefs.o obj/p
 
 ## Real Addressing
 
-### Host memory pre-allocation function
+### Host memory pre-allocation function in real addressing
 
 Real addressing requires host CPU to access host memory from 0x0000 to 0x2000. As mentioned above, for security reason modern Linux has disabled accessing page zero
 
@@ -244,7 +246,7 @@ vm_acquire_fixed calls on OS specific user space memory allocation function and 
 ```
 
 
-### Mapping
+### Mapping in real addressing
 Compared to direct addressing, real addressing is very straightforward with zero overhead in turns of address translation. The address in guest CPU maps to the same address in the host CPU. There is no address mapping is needed.
 
 Native M68k CPU can use real addressing. But just for fun, let’s do an experiment to trick Basilisk II into real addressing mode under modern Linux host.
@@ -252,7 +254,7 @@ Native M68k CPU can use real addressing. But just for fun, let’s do an experim
 First, we explicitly set `vm.mmap_min_addr` to 0 by sysctl in Linux so that we can use paging zero in user space.
 
 ```bash
-[root@gtx vm]# echo 0 > /proc/sys/vm/mmap_min_addr 
+[root@gtx vm]# echo 0 > /proc/sys/vm/mmap_min_addr
 ```
 
 Secondly, run configure
@@ -357,14 +359,14 @@ However, it shows that the addressing uses memory_banks, instead. We already kno
  #define HAVE_MMAP_ANONYMOUS 1
  #define HAVE_MMAP_VM 1
  /* end confdefs.h.  */
-   
+
 #include "/home/Ricky/repo/github/macemu/BasiliskII/src/CrossPlatform/vm_alloc.cpp"
 #include <stdio.h>
     int main(void) { /* returns 0 if we could map the lowmem globals */
-      volatile char * lm = 0; 
+      volatile char * lm = 0;
       if (vm_init() < 0) exit(1);
       if (vm_acquire_fixed(0, 0x2000) < 0) exit(1);
-      lm[0] = 'z'; 
+      lm[0] = 'z';
       if (vm_release((char *)lm, 0x2000) < 0) exit(1);
       vm_exit(); exit(0);
     }
