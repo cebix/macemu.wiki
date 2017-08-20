@@ -21,8 +21,8 @@ Table of Contents
 
 "Emulation core" refers to the logic of translating M68k CPU guest instructions into non-M68k CPU host instructions (Intel X86, AMD64, ARM and PPC). Besides CPU core emulation, we have a [separate page](Basilisk-II-Peripheral-Hardware-Emulation-Analysis) to describe 68k Macintosh peripheral hardware emulation such as timer, ethernet, audio and etc. The majority of the following emulation analysis is based on the study of an AMD64 Linux host, but it should apply to different host architectures and operating systems.
 
-# History
 
+# History
 ```
 The facts described below are purely based on:
 If it is on the Internet it must be true.
@@ -32,12 +32,14 @@ Basilisk II CPU emulation was first started by Christian Bauer. From the initial
 
 Based on the commit history, Gwénolé Beauchesne is the key contributor to Basilisk II CPU emulation. He added JIT translation (a.k.a dynamic binary translation) to speed up emulation. **TODO** -- Add more when read JIT code.
 
+
 # Source Code
 For non-M68k CPU emulation, the source code is under **src/uae_cpu** folder.'
 
 **TODO** -- Add overview of Glue/Adapter, UAE CPU, FPU and JIT.
 
 # Addressing
+
 
 ## Background
 There are two different perspectives in terms of memory addressing in emulation.
@@ -59,8 +61,9 @@ Addressing mode ........................ : direct
 Bad memory access recovery type ........ : siginfo
 ...
 ```
-## Addressing Strategy Selection
 
+
+## Addressing Strategy Selection
 It is interesting to analyze the `configure.ac` script to figure out how the optimal addressing strategy is automatically determined. The selection logic depends on several tests of the host OS and platform.
 
 1. Check if OS supports **VOSF** a.k.a Video on Segmentation Fault (Regarding to the technical details of **VOSF**, please refer to  **[3]**). Whether it supports VOSF or not is determined by another condition that whether OS supports segmentation fault signal handler. This relies on several compilation test in **src/CrossPlatform** folder controlled by macro. As long as any of test below is passed under Linux/Mac OS X, it will set variable **CAN_VOSF** as ‘yes’.
@@ -103,8 +106,8 @@ In the end, the configure script uses the result of the tests:
 
 See parts of [configure.ac](https://gist.github.com/rickyzhang82/e1ab8d2cf8ef30368640278fc2372281) that determines addressing mode.
 
-## Common Data Structure and Utilities
 
+## Common Data Structure and Utilities
 Common data structure defined in src/uae_cpu/cpu_emulation.h
 ```C
 // RAM and ROM pointers
@@ -133,7 +136,9 @@ static inline void *Host2Mac_memcpy(uint32 dest, const void *src, size_t n) {ret
 static inline void *Mac2Mac_memcpy(uint32 dest, uint32 src, size_t n) {return memcpy(Mac2HostAddr(dest), Mac2HostAddr(src), n);}
 ```
 
+
 ## Direct Addressing
+
 
 ### Host memory pre-allocation function in direct addressing
 This allocates memory in host OS for guest OS's RAM and ROM.
@@ -151,7 +156,6 @@ For example, in Linux vm_acquire function calls mmap **[4]** to map /dev/zero fi
 
 
 ### Mapping in direct addressing
-
 The mapping of direct addressing between host and guest is simple and efficient.
 
 Host: RAM starts at whatever return address from vm_acquire_mac function. Let’s denote it as **RAMBaseHost**. ROM starts at **RAMBaseHost** + **RAMSize**.
@@ -177,15 +181,17 @@ ramsize 1073741824
 
 ## Real Addressing
 
-### Host memory pre-allocation function in real addressing
 
-Real addressing requires host CPU to access host memory from 0x0000 to 0x2000. As mentioned above, for security reason modern Linux has disabled accessing page zero. As a user space program, the text segment of BasiliskII is moved above 0x70000000. The trick is done by linker script **[5]** defined in src/Unix/ldscripts folder. See `-T` option in linking.
+### Host memory pre-allocation function in real addressing
+Real addressing requires host CPU to access host memory from 0x0000 to 0x2000. Basilisk II, as a user space application, needs to manually relocate its text segment and all other data segment properly so that they can avoid conflict with pre-allocated guest OS memory. The trick is done by linker script **[5]** defined in src/Unix/ldscripts folder. See `-T` option in linking.
 
 ```bash
 ...
 g++ -o BasiliskII -Wl,-T,ldscripts/linux-x86_64.ld 	obj/main.o obj/prefs.o obj/prefs_items.o obj/sys_unix.o obj/rom_patches.o …
 ...
 ```
+
+There are few host OS and architecture can run in real addressing. But at that time, real addressing was by far the fastest addressing mapping scheme in emulation. That's why the original programmers tried very hard to overcome page zero problem.
 
 The following allocates memory in host OS for guest OS's RAM and ROM in contiguous location:
 
@@ -296,8 +302,10 @@ Finally, BasiliskII can run in real addressing mode with a workaround.
 ## Virtual Addressing
 **TODO**
 
+
 # Static Analysis
 **TODO**
+
 
 # Dynamic Analysis
 **TODO**
