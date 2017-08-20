@@ -272,7 +272,7 @@ Here is the assembly from non-optimization binary:
 .text:0000000000400ABB                 mov     rax, [rbp+var_8]
 
 ```
-Therefore, to workaround this you need to add compile flag as `-O0`.
+Therefore, to workaround this you need to add compile flag as `-O0` to disable GCC optimization.
 
 ```bash
 CFLAGS=-O0;CPPFLAGS=-O0 ./configure --enable-sdl-video --enable-sdl-audio --disable-jit-compiler --with-x --with-gtk --enable-addressing=real
