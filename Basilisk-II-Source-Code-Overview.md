@@ -323,7 +323,7 @@ The following is the complete list of files under macemu/BasiliskII/src folder.
 | uae_cpu/fpu/types.h                                                 |        |
 | uae_cpu/gencpu.c                                                    |        |
 | uae_cpu/m68k.h                                                      |        |
-| uae_cpu/memory.cpp                                                  |        |
+| uae_cpu/memory.cpp                                                  | Virtual addressing logic       |
 | uae_cpu/memory.h                                                    |        |
 | uae_cpu/newcpu.cpp                                                  |        |
 | uae_cpu/newcpu.h                                                    |        |
