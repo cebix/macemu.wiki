@@ -174,7 +174,12 @@ ramsize 1073741824
 000000007a1ef000   2920K rw---   [ anon ]
 ```
 
-One side note: as user space program, the text segment of BasiliskII is mapped above 0x70000000. The trick is done by linker script **[5]** defined in src/Unix/ldscripts folder. See `-T` option in linking.
+
+## Real Addressing
+
+### Host memory pre-allocation function in real addressing
+
+Real addressing requires host CPU to access host memory from 0x0000 to 0x2000. As mentioned above, for security reason modern Linux has disabled accessing page zero. As a user space program, the text segment of BasiliskII is moved above 0x70000000. The trick is done by linker script **[5]** defined in src/Unix/ldscripts folder. See `-T` option in linking.
 
 ```bash
 ...
@@ -182,13 +187,7 @@ g++ -o BasiliskII -Wl,-T,ldscripts/linux-x86_64.ld 	obj/main.o obj/prefs.o obj/p
 ...
 ```
 
-## Real Addressing
-
-### Host memory pre-allocation function in real addressing
-
-Real addressing requires host CPU to access host memory from 0x0000 to 0x2000. As mentioned above, for security reason modern Linux has disabled accessing page zero
-
-This allocates memory in host OS for guest OS's RAM and ROM in contiguous location:
+The following allocates memory in host OS for guest OS's RAM and ROM in contiguous location:
 
 **TODO** -- Change the following into sequence diagram later.
 
