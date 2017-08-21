@@ -15,6 +15,8 @@ Table of Contents
          * [Host memory pre-allocation function in real addressing](#host-memory-pre-allocation-function-in-real-addressing)
          * [Mapping in real addressing](#mapping-in-real-addressing)
       * [Virtual Addressing](#virtual-addressing)
+         * [Host memory pre-allocation function in virtual addressing](#host-memory-pre-allocation-function-in-virtual-addressing)
+         * [Mapping in virtual addressing](#mapping-in-virtual-addressing)
    * [Static Analysis](#static-analysis)
    * [Dynamic Analysis](#dynamic-analysis)
    * [Bibliography](#bibliography)
@@ -355,3 +357,4 @@ By default, Intel modern Mac OS X uses this. But you can also force Linux use vi
 1. [Explanation on VOSF from Basilisk II devel mailing list](https://sourceforge.net/p/basilisk/mailman/basilisk-devel/thread/8E7D143E-0438-4C86-AE9A-E05FAE9F989F%40gmail.com/#msg35959418)
 1. [Linux mmap function](http://man7.org/linux/man-pages/man2/mmap.2.html)
 1. [Linker Script Guide](http://www.emprog.com/support/documentation/thunderbench-Linker-Script-guide.pdf)
+1. [Assembly Language Programming for the 68000 Family, Chapter 13 68030, Section Paged Memory Management](http://dev-docs.atariforge.org/files/Asm_Lang_Prog_68K_Family.pdf)
