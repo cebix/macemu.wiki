@@ -300,7 +300,46 @@ Finally, BasiliskII can run in real addressing mode with a workaround.
 
 
 ## Virtual Addressing
-**TODO**
+
+
+### Host memory pre-allocation function in virtual addressing
+Host memory pre-allocation in virtual addressing is the same as the one in direct addressing. The difference lies in initialization of memory banks, which are unique data structure in virtual addressing.
+
+**TODO** -- Change the following into sequence diagram later.
+```C
+InitAll(vmdir) -- from src/main.cpp
+=>
+Init680x0() -- from src/uae_cpu/basilisk_glue.cpp. Specify RAMBaseMac=0, ROMBaseMac address based on ROM type.
+=>
+memory_init(void) -- from src/uae_cpu/memory.cpp. It initializes mem_banks array and compute diff. See details below.
+```
+
+Inside `memory_init` function, it computes the address differences between host and guest in RAM, ROM and framebuffer. 
+
+In addition, it initializes mem_banks array, which are an array of struct that contains a group of memory read/write function pointers.
+
+We will revisit mem-banks later in next section.
+
+### Mapping in virtual addressing
+The mapping mechanism of virtual addressing a.k.a memory banks is the most complicated one among all three addressing modes. 
+
+Let’s first review some basic facts in host and guest OS.
+
+Host: like direct addressing, RAM starts at whatever return address from vm_acquire_mac function. Let’s denote it as **RAMBaseHost**. ROM starts at **RAMBaseHost** + **RAMSize**.
+
+Guest: RAM **RAMBaseMac** starts at 0. ROM **ROMBaseMac**starts at the address based on ROM type.
+
+Now we come back to the discussion of mem_banks array data structure.
+
+In M68k CPU, 68020 and  above support 32 bit addressing, while 68010 and below supports 24 bit addressing. In Basilisk II implementation, virtual addressing divides address space into equal sized banks. The size of each bank is 2^16 = 64Kbyte. 
+
+In 32 bit addressing, the upper 32 bit to 17 bit of address, i.e the virtual address left shift 16, is used as bank index. The maximum number of banks are also 2^16 = 65536. Each bank can be used as RAM, ROM and framebuffer. For each bank, Basilisk II assign different read/write policy during host memory initialization. For example, ROM is read only, the mapping of RAM and ROM between host and guest is based on different memory address difference. See details in `src/uae_cpu/memory.h`.
+
+Host memory initialization is done in `memory_init` function. First it initializes the whole mem_banks array with a default struct of dummy memory accessing function pointers. Then based on RAM, frame buffer and ROM and also the condition whether it supports 24 bit or 32 bit addressing, it fills mem_banks array with corresponding memory access logic.
+
+Basilisk II virtual address design is not a software PMMU emulation **[6]**, although It looks similar to one level memory paging. But it just the way Basilisk II manage mapping between guest and host. I doubt that you can enable virtual memory options in System 7 control panel.  **TODO** test this in Basilisk II. I have a hunch that Basilisk II emulation core doesn’t translate 68030 PMMU related instructions, such as `PTEST`, `PLOAD`, `PFLUSH` and `PFLUSHA`. **TODO** come back to this later when reading BII CPU instruction emulation code.
+
+By default, Intel modern Mac OS X uses this. But you can also force Linux use virtual addressing in configure as well. As you can see, virtual addressing comes with additional overhead. But I can hardly tell the performance differences under Intel Core i7‑2700K 3.5 GHz CPU.
 
 
 # Static Analysis
