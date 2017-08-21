@@ -341,7 +341,7 @@ Host memory initialization is done in `memory_init` function. First it initializ
 
 Basilisk II virtual address design is not a software PMMU emulation **[6]**, although It looks similar to one level memory paging. But it just the way Basilisk II manage mapping between guest and host. I doubt that you can enable virtual memory options in System 7 control panel.  **TODO** test this in Basilisk II. I have a hunch that Basilisk II emulation core doesn’t translate 68030 PMMU related instructions, such as `PTEST`, `PLOAD`, `PFLUSH` and `PFLUSHA`. **TODO** come back to this later when reading BII CPU instruction emulation code.
 
-By default, Intel modern Mac OS X uses this. But you can also force Linux use virtual addressing in configure as well. As you can see, virtual addressing comes with additional overhead. But I can hardly tell the performance differences under Intel Core i7‑2700K 3.5 GHz CPU.
+By default, Intel modern Mac OS X uses virtual addressing. But you can also force Linux use virtual addressing in configure as well. As you can see, virtual addressing comes with additional overhead. But I can hardly tell the performance differences under Intel Core i7‑2700K 3.5 GHz CPU.
 
 
 # Static Analysis
