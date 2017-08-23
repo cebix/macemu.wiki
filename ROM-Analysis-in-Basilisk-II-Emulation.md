@@ -1,3 +1,20 @@
+Table of Contents
+=================
+
+   * [Assumption](#assumption)
+   * [Disassemble original 68k Mac ROM](#disassemble-original-68k-mac-rom)
+      * [Disassemble with cxmon](#disassemble-with-cxmon)
+         * [Build cxmon](#build-cxmon)
+         * [Use cxmon](#use-cxmon)
+      * [Disassemble with radare2](#disassemble-with-radare2)
+         * [Build radare2](#build-radare2)
+         * [Use radare2](#use-radare2)
+   * [Mac ROM in Basilisk II emulation](#mac-rom-in-basilisk-ii-emulation)
+      * [Initialization](#initialization)
+      * [Patching](#patching)
+      * [Execution](#execution)
+
+
 # Assumption
 The analysis below is based on the study of Performa old world ROM with md5 hash `af343f3f1362bf29cefd630687efaa25`. I found that Performa ROM works great for System 7 and Mac OS 8.1.
 
