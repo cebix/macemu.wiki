@@ -71,4 +71,3 @@ All notes and insights are welcome, regardless of the level of technical knowled
 Contributor to the developer guide:
 * [Ricky Zhang](https://github.com/rickyzhang82)
 * [Mike](https://github.com/barbeque)
-*
