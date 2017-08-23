@@ -1,7 +1,7 @@
 Table of Contents
 =================
 
-   * [Assumption](#assumption)
+   * [Assumptions](#assumptions)
    * [Disassemble original 68k Mac ROM](#disassemble-original-68k-mac-rom)
       * [Disassemble with cxmon](#disassemble-with-cxmon)
          * [Build cxmon](#build-cxmon)
@@ -15,14 +15,14 @@ Table of Contents
       * [Execution](#execution)
 
 
-# Assumption
-The analysis below is based on the study of Performa old world ROM with md5 hash `af343f3f1362bf29cefd630687efaa25`. I found that Performa ROM works great for System 7 and Mac OS 8.1.
+# Assumptions
+The analysis below is based on the study of the Performa old world ROM (with MD5 hash `af343f3f1362bf29cefd630687efaa25`). I found that this Performa ROM works great for System 7 and Mac OS 8.1.
 
 
 # Disassemble original 68k Mac ROM
-Assuming you get Mac ROM binary file for BII from somewhere, the next step is to poke around it. ROM file is a collection of data and M68 machine code that performs hardware test at boot time, provides low level common routine such A-Trap and etc.
+Assuming you get a Mac ROM binary file for BII from somewhere, the next step is to poke around it. A ROM file is a collection of data and M68K machine code which performs hardware test at boot time, provides low level common routines such A-Trap and etc.
 
-For emulation purpose, BII patches original ROM so that it can handle hardware interrupt, A-Trap and etc with emulated devices. I will demo disassemble Mac ROM with cxmon and radare2.
+For emulation purposes, BII patches the original ROM so that it can handle hardware interrupts, A-Trap and etc with emulated devices. I will demonstrate disassembling this Mac ROM with cxmon and radare2.
 
 
 ## Disassemble with cxmon
@@ -55,7 +55,7 @@ Build radare2 from [git repo](https://github.com/radare/radare2). You also need 
 
 
 ### Use radare2
-There are long document of radare2. TLDR;  Here is an example:
+The documentation of radare2 is long. TLDR;  Here is an example of using it:
 
 ```bash
 [Ricky@xps ROM.Disas]$ radare2 PERFORMA.ROM 
@@ -82,10 +82,10 @@ There are long document of radare2. TLDR;  Here is an example:
 **TODO** add more
 
 ## Patching
-After BII loads ROM from file into memory, it patch ROM in `PatchRom()` function from file src/rom_patches.cpp.
+After BII loads the ROM from file into memory, it patches the ROM in `PatchRom()` function from the file `src/rom_patches.cpp`.
 
 **TODO** add more
 
 
 ## Execution
-Emulation starts at relative address `0x2a` i.e (MacROMBaseMac + 0x2a) in patched ROM. **TODO** add more
+Emulation starts at relative address `0x2a` i.e (MacROMBaseMac + 0x2a) in the patched ROM. **TODO** add more
