@@ -32,6 +32,7 @@ All notes and insights are welcome, regardless of the level of technical knowled
 
 ## Basilisk II Emulation
 * [CPU Core Emulation Analysis](Basilisk-II-Core-Emulation-Analysis)
+* [ROM Analysis in Basilisk-II Emulation](ROM-Analysis-in-Basilisk-II-Emulation)
 * [Peripheral Hardware Emulation Analysis](Basilisk-II-Peripheral-Hardware-Emulation-Analysis)
 
 ## Basilisk II Technical Document
