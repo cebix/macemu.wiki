@@ -14,6 +14,7 @@ Table of Contents
       * [Emulation and Virtualization in general](#emulation-and-virtualization-in-general)
       * [Dynamic Binary Translation](#dynamic-binary-translation)
    * [External Resource](#external-resource)
+   * [Credits](#credits)
 
 # Introduction
 
@@ -65,3 +66,9 @@ All notes and insights are welcome, regardless of the level of technical knowled
 # External Resource
 * [macemu upstream Git repo](https://github.com/cebix/macemu)
 * [emaculation forum](http://www.emaculation.com/forum/)
+
+# Credits
+Contributor to the developer guide:
+* [Ricky Zhang](https://github.com/rickyzhang82)
+* [Mike](https://github.com/barbeque)
+*
