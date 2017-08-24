@@ -46,6 +46,18 @@ cxmon -m ‘[ 0 “PERFORMA.ROM”’ ‘d68 0 fffff’ > PERFORMA.ROM.DISAM
 ```
 You can also run cxmon in standalone interactive mode or even enable `--with-mon` option in BII build to debug at runtime. Please refer to [cxmon help](https://github.com/cebix/macemu/blob/master/cxmon/README)
 
+**NOTE:**
+After reading the disassemble code, cxmon didn't disassemble correctly in some cases. This is due to the fact that ROM mixed with data and code. For example, read ROM starting from 0x2a offset. The machine code 0x46fc2700 should be at address $0000008c. The correct assembly should be `move #?2700, sr`, instead of `ori.b   #$fc,d0` and `move.l  d0,-(a3)`. 
+
+```assembly
+    11 000000000000002a: 4efa 0060             jmp ($0000008c,pc)
+...
+    37 000000000000008a: 0000 46fc             ori.b   #$fc,d0
+    38 000000000000008e: 2700                  move.l  d0,-(a3)
+    39 0000000000000090: 4dfa 000a             lea ($0000009c,pc),a6
+
+```
+
 
 ## Disassemble with radare2
 
@@ -73,6 +85,8 @@ The documentation of radare2 is long. TLDR;  Here is an example of using it:
         |   0x00000026      4efa22e8       jmp 0x22e8(pc)
         |   0x0000002a      4efa0060       jmp 0x60(pc)
 ```
+**NOTE:**
+radare2 has the same issue as cxmon. This is the dead end.
  
 
 # Mac ROM in Basilisk II emulation
