@@ -88,6 +88,15 @@ The documentation of radare2 is long. TLDR;  Here is an example of using it:
 **NOTE:**
 radare2 has the same issue as cxmon. This is the dead end.
  
+# Mac ROM in real Macintosh hardware
+In Apple Mac IIci and Mac Quadra 900 Developer Note, it specified ROM in a fixed address space. In fact, ROM machine code is written as [position independent code](https://en.wikipedia.org/wiki/Position-independent_code). In reality, its location in memory is **relocatable**. That’s why BII can load ROM to whatever memory address in guest OS without breaking its logic.
+
+So far I haven’t found an automatic way to disassemble Performa ROM without human tagging code segment. I can’t easily get a full picture of what Performa ROM contains. But reading BII ROM patches, Macintosh ToolBox trap and Macintosh OS trap, I think I need to have basic understanding of using illegal instruction exception technique to extend Macintosh OS. 
+
+
+## Illegal Instructions Exception in M68k CPU
+**TODO**
+
 
 # Mac ROM in Basilisk II emulation
 
