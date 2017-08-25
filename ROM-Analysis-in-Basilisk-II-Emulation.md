@@ -98,7 +98,20 @@ So far I haven’t found an automatic way to disassemble Performa ROM without hu
 
 
 ## Illegal Instructions Exception in M68k CPU
-**TODO**
+M68k CPU suspend execution instruction flow if it encounter an illegal instruction. An illegal instruction is an instruction that contains any bit pattern in its first word that does
+not correspond to the bit pattern of the first word of a valid M68k instruction or is a
+`MOVEC` instruction with an undefined register specification field in the first extension word.
+
+When illegal instruction exception happens, there are four steps in processing exception**[1]**:
+
+1. The processor makes an internal copy of the status register. Then the processor sets the S bit, changing to the supervisor privilege level. Next, the processor inhibits tracing of the exception handler by clearing the T1 and T0 bits. 
+2. The processor determines the vector number of the exception. In this case, it is `4`.
+3. The processor save the current processor context and creates an exception stack frame on the active supervisor stack and fills it with context information appropriate for the type of exception.
+4. The processor multiple the vector number of the exception by 4 to get the offset of vector table. Add the offset with Vector Base Register `VBR` to get the address of exception handler routine. Then, load Program Counter `PC` with the look-up address and resume execution.
+
+Macintosh OS reserves the first word `1010` (0xA) unimplemented instruction to implement so called A-Trap to provide ToolBox and OS API.
+
+Basilisk II also uses illegal instruction exception `MOVEC` to patch Mac ROM and implement its emulated drivers. We will discuss this in next section.
 
 
 # Mac ROM in Basilisk II emulation
