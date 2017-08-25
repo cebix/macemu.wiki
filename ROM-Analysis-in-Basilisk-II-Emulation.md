@@ -16,6 +16,7 @@ Table of Contents
       * [Initialization](#initialization)
       * [Patching](#patching)
       * [Execution](#execution)
+   * [Bibliography](#bibliography)
 
 
 # Assumptions
@@ -102,7 +103,7 @@ M68k CPU suspend execution instruction flow if it encounter an illegal instructi
 not correspond to the bit pattern of the first word of a valid M68k instruction or is a
 `MOVEC` instruction with an undefined register specification field in the first extension word.
 
-When illegal instruction exception happens, there are four steps in processing exception**[1]**:
+When illegal instruction exception happens, there are four steps in processing exception **[1]**:
 
 1. The processor makes an internal copy of the status register. Then the processor sets the S bit, changing to the supervisor privilege level. Next, the processor inhibits tracing of the exception handler by clearing the T1 and T0 bits. 
 2. The processor determines the vector number of the exception. In this case, it is `4`.
@@ -128,3 +129,7 @@ After BII loads the ROM from file into memory, it patches the ROM in `PatchRom()
 
 ## Execution
 Emulation starts at relative address `0x2a` i.e (MacROMBaseMac + 0x2a) in the patched ROM. **TODO** add more
+
+
+# Bibliography
+1.[MC68030 Datasheet](http://www.alldatasheet.com/datasheet-pdf/pdf/122366/MOTOROLA/MC68030.html)
