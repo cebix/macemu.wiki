@@ -1,6 +1,7 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Assumptions](#assumptions)
    * [Disassemble original 68k Mac ROM](#disassemble-original-68k-mac-rom)
       * [Disassemble with cxmon](#disassemble-with-cxmon)
@@ -9,6 +10,8 @@ Table of Contents
       * [Disassemble with radare2](#disassemble-with-radare2)
          * [Build radare2](#build-radare2)
          * [Use radare2](#use-radare2)
+   * [Mac ROM in real Macintosh hardware](#mac-rom-in-real-macintosh-hardware)
+      * [Illegal Instructions Exception in M68k CPU](#illegal-instructions-exception-in-m68k-cpu)
    * [Mac ROM in Basilisk II emulation](#mac-rom-in-basilisk-ii-emulation)
       * [Initialization](#initialization)
       * [Patching](#patching)
