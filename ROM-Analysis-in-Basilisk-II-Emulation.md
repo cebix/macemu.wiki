@@ -20,7 +20,7 @@ Table of Contents
 
 
 # Assumptions
-The analysis below is based on the study of the Performa old world 32bit cleanROM (with MD5 hash `af343f3f1362bf29cefd630687efaa25`). I found that this Performa 630 ROM works great for System 7 and Mac OS 8.1.
+The analysis below is based on the study of the Performa old world 32bit clean ROM (with MD5 hash `af343f3f1362bf29cefd630687efaa25`). I found that this Performa 630 ROM works great for System 7 and Mac OS 8.1.
 
 
 # Disassemble original 68k Mac ROM
