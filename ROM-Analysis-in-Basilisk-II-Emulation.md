@@ -26,7 +26,7 @@ The analysis below is based on the study of the Performa old world 32bit clean R
 # Disassemble original 68k Mac ROM
 Assuming you get a Mac ROM binary file for BII from somewhere, the next step is to poke around it. A ROM file is a collection of data and M68K machine code which performs hardware test at boot time, provides low level common routines such A-Trap and etc.
 
-For emulation purposes, BII patches the original ROM so that it can handle hardware interrupts, A-Trap and etc with emulated devices. I will demonstrate disassembling this Mac ROM with cxmon and radare2.
+For emulation purposes, BII patches the original ROM so that it can bypass hardware test and complete overwrite Macintosh hardware drive with new emulated driver. I will demonstrate disassembling this Mac ROM with cxmon and radare2.
 
 
 ## Disassemble with cxmon
@@ -90,16 +90,17 @@ The documentation of radare2 is long. TLDR;  Here is an example of using it:
         |   0x0000002a      4efa0060       jmp 0x60(pc)
 ```
 **NOTE:**
-radare2 has the same issue as cxmon. This is the dead end.
+radare2 has the same issue as cxmon. This comes to the dead end. To read ROM disassemble code, you need to tag code segment manually.
  
-# Mac ROM in real Macintosh hardware
-In Apple Mac IIci and Mac Quadra 900 Developer Note, it specified ROM in a fixed address space. In fact, ROM machine code is written as [position independent code](https://en.wikipedia.org/wiki/Position-independent_code). In reality, its location in memory is **relocatable**. That’s why BII can load ROM to whatever memory address in guest OS without breaking its logic.
 
-So far I haven’t found an automatic way to disassemble Performa ROM without human tagging code segment. I can’t easily get a full picture of what Performa ROM contains. But reading BII ROM patches, Macintosh ToolBox trap and Macintosh OS trap, I think I need to have basic understanding of using illegal instruction exception technique to extend Macintosh OS. 
+# Mac ROM in real Macintosh hardware
+In Apple Mac IIci and Mac Quadra 900 Developer Note, it specified that ROM must be in a fixed address space. Because ROM machine code is written as [position independent code](https://en.wikipedia.org/wiki/Position-independent_code). In reality, its location in memory is **relocatable**. That’s why BII can load ROM to whatever memory address in guest OS without breaking its logic.
+
+So far I haven’t found an automatic way to disassemble Performa ROM without human tagging code segment. I can’t easily get a full picture of what Performa ROM contains. But reading BII ROM patches, Macintosh ToolBox trap and Macintosh OS trap, I think I need to have basic understanding of using illegal instruction exception technique in M68k CPU. 
 
 
 ## Illegal Instructions Exception in M68k CPU
-M68k CPU suspend execution instruction flow if it encounter an illegal instruction. An illegal instruction is an instruction that contains any bit pattern in its first word that does
+M68k CPU suspends execution instruction flow if it encounters an illegal instruction. An illegal instruction is an instruction that contains any bit pattern in its first word that does
 not correspond to the bit pattern of the first word of a valid M68k instruction or is a
 `MOVEC` instruction with an undefined register specification field in the first extension word.
 
