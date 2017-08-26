@@ -107,7 +107,7 @@ not correspond to the bit pattern of the first word of a valid M68k instruction 
 When an illegal instruction exception happens, there are four steps in processing exception **[1]**:
 
 1. The processor makes an internal copy of the status register. Then it sets the S bit, changing to the supervisor privilege level. Next, it inhibits tracing of the exception handler by clearing the T1 and T0 bits. 
-2. The processor determines the vector number of the exception. In this case, the vector number of illegal instruction exception is `4`.
+2. The processor determines the vector number of the exception.
 3. The processor saves the current processor context and creates an exception stack frame on the active supervisor stack and fills it with context information appropriate for the type of exception.
 4. The processor multiples the vector number of the exception by 4 to get the offset of vector table. Vector Base Register `VBR` points to the address of vector table. So add the offset with `VBR` to get the address of the exception handler routine. Then, load Program Counter `PC` with the look-up address and resume CPU execution.
 
