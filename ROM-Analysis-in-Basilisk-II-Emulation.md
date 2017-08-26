@@ -90,7 +90,7 @@ The documentation of radare2 is long. TLDR;  Here is an example of using it:
         |   0x0000002a      4efa0060       jmp 0x60(pc)
 ```
 **NOTE:**
-radare2 has the same issue as cxmon. This comes to the dead end. To read ROM disassemble code, you need to tag code segment manually.
+radare2 has the same issue as cxmon. This comes to the dead end. To read ROM disassemble code, you need to tag code segment manually. **[Update Aug 25, 2017]** In MPW GM, ROMMap folder provides a long list of Macintosh ROMs that segment A-Trap. However, I can't find Performa 640 ROM mapping there.
  
 
 # Mac ROM in real Macintosh hardware
