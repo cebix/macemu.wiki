@@ -111,9 +111,15 @@ When an illegal instruction exception happens, there are four steps in processin
 3. The processor saves the current processor context and creates an exception stack frame on the active supervisor stack and fills it with context information appropriate for the type of exception.
 4. The processor multiples the vector number of the exception by 4 to get the offset of vector table. Vector Base Register `VBR` points to the address of vector table. So add the offset with `VBR` to get the address of the exception handler routine. Then, load Program Counter `PC` with the look-up address and resume CPU execution.
 
-Macintosh OS reserves the first word `1010` (0xA) unimplemented instruction to implement so called A-Trap to provide ToolBox and OS API.
+The following is exception vector number table:
 
-Basilisk II also uses illegal instruction exception `MOVEC` to patch Mac ROM and implement its emulated drivers. We will discuss this in next section.
+![Exception_Vector_Table_1](https://github.com/rickyzhang82/macemu.wiki.res/raw/master/images/Exception_Vector_Table_1.png)
+
+![Exception_Vector_Table_2](https://github.com/rickyzhang82/macemu.wiki.res/raw/master/images/Exception_Vector_Table_2.png)
+
+Macintosh OS reserves the first word `1010` (0xA) unimplemented instruction to implement so called A-Trap to provide ToolBox and OS API. Its vector number is `0xA`
+
+Basilisk II also uses illegal instruction exception `MOVEC` to patch Mac ROM and implement its emulated drivers. Its vector number is `0x4` We will discuss this in next section.
 
 
 # Mac ROM in Basilisk II emulation
