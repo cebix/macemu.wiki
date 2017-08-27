@@ -119,7 +119,7 @@ The following is exception vector number table:
 
 Macintosh OS reserves the first word `1010` (0xA) unimplemented instruction to implement so called A-Trap to provide ToolBox and OS API. Its vector number is `0xA`
 
-Basilisk II also uses undefined instruction with prefix `0x71xx` to patch Mac ROM and implement its emulated drivers. The implementation of `0x71xx` opcode bypass M68k CPU illegal instruction exception. We will discuss this in next section.
+Basilisk II also uses undefined instruction with prefix `0x71xx` to patch Mac ROM and implement its emulated drivers. However, the implementation of illegal `0x71xx` instruction in BII bypasses M68k CPU illegal instruction exception. We will discuss this in next section.
 
 
 # Mac ROM in Basilisk II emulation
