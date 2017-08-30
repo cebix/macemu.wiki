@@ -126,7 +126,76 @@ Basilisk II also uses undefined instruction with prefix `0x71xx` to patch Mac RO
 
 
 ## Initialization
-**TODO** add more
+BII loads the unmodified ROM file from disk into memory at RomBaseHost address. Depending on addressing mode, ROM location (i.e. ROMBaseMac) varies from Macintosh guest OS point of view. 
+
+```C
+0067 bool Init680x0(void)
+0068 {
+0069 #if REAL_ADDRESSING
+0070     // Mac address space = host address space
+0071     RAMBaseMac = (uintptr)RAMBaseHost;
+0072     ROMBaseMac = (uintptr)ROMBaseHost;
+0073 #elif DIRECT_ADDRESSING
+0074     // Mac address space = host address space minus constant offset (MEMBaseDiff)
+0075     // NOTE: MEMBaseDiff is set up in main_unix.cpp/main()
+0076     RAMBaseMac = 0;
+0077     ROMBaseMac = Host2MacAddr(ROMBaseHost);
+0078 #else
+0079     // Initialize UAE memory banks
+0080     RAMBaseMac = 0;
+0081     switch (ROMVersion) {
+0082         case ROM_VERSION_64K:
+0083         case ROM_VERSION_PLUS:
+0084         case ROM_VERSION_CLASSIC:
+0085             ROMBaseMac = 0x00400000;
+0086             break;
+0087         case ROM_VERSION_II:
+0088             ROMBaseMac = 0x00a00000;
+0089             break;
+0090         case ROM_VERSION_32:
+0091             ROMBaseMac = 0x40800000;
+0092             break;
+0093         default:
+0094             return false;
+0095     }
+0096     memory_init();
+0097 #endif
+...
+```
+
+As pointed out above, ROM is written in position independent manner. Thus, the starting address of ROM is relocatable in memory. You may wonder how guest OS knows the location of ROM at runtime. After ROM startup code perform memory test, it initializes a list of global variables in a fixed memory address. You can find the whole list from [Part 1. Global Variables in Memory Address Order ](http://www.mac.linux-m68k.org/devel/macalmanac.php).
+
+To verify this, I did an experiment in BII. From the list, we know that global variable **ROMBase** is in address `0x2AE`. So trigger a segfault to make BII runs into cxmon. We will poke around the guest OS memory from there.
+
+First, we shows the content at address `0x2AE`.
+
+```bash
+[00000000ff3f32ff]-> m 02ae
+00000000000002ae: 3ff00000 00002000 000031a0 0008cbe0  '?..... ...1.....'
+```
+
+Because I runs in Intel little endian CPU. `0x3ff00000` should be `0x3ff00000` in big endian. Here is the patched ROM in memory with respect to guest OS address space.
+
+```bash
+[0000000f03f00100]-> m 3ff00000
+000000003ff00000: 06684214 0000002a 067c4efa 00804efa  '.hB....*.|N...N.'
+000000003ff00010: 007c32f1 01000000 00440007 ec104efa  '.|2......D....N.'
+000000003ff00020: 1220000d 2da04efa 22e84efa 00600000  '. ..-.N.".N..`..'
+000000003ff00030: 0101ede8 01251b34 01023267 01214c0a  '.....%.4..2g.!L.'
+```
+
+Now, compare above with the PERFORMA original ROM file.
+
+```bash
+$ hexdump PERFORMA.ROM | head -n 4
+0000000 6806 1442 0000 2a00 7c06 fa4e 8000 fa4e
+0000010 7c00 f132 0001 0000 4400 0700 10ec fa4e
+0000020 2012 0d00 a02d fa4e e822 fa4e 6000 0000
+0000030 0101 e8ed 2501 341b 0201 6732 2101 0a4c
+```
+
+Again, because hexdump respects Intel platform little endianness. After do some word swapping, it matches the exact ROM contents from cxmon.
+
 
 ## Patching
 After BII loads the ROM from file into memory, it patches the ROM in `PatchRom()` function from the file `src/rom_patches.cpp`.
