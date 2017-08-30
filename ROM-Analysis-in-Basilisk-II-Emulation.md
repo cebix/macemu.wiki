@@ -163,7 +163,7 @@ BII loads the unmodified ROM file from disk into memory at RomBaseHost address. 
 ...
 ```
 
-As pointed out above, ROM is written in position independent manner. Thus, the starting address of ROM is relocatable in memory. You may wonder how guest OS knows the location of ROM at runtime. After ROM startup code perform memory test, it initializes a list of global variables in a fixed memory address. You can find the whole list from [Part 1. Global Variables in Memory Address Order ](http://www.mac.linux-m68k.org/devel/macalmanac.php).
+As pointed out above, ROM is written in position independent manner. Thus, the starting address of ROM is relocatable in memory. You may wonder how guest OS knows the location of ROM at runtime. After ROM startup code perform memory test, it initializes a list of global variables in the fixed memory address. You can find the whole list of global variables and its memory location from [Part 1. Global Variables in Memory Address Order ](http://www.mac.linux-m68k.org/devel/macalmanac.php).
 
 To verify this, I did an experiment in BII. From the list, we know that global variable **ROMBase** is in address `0x2AE`. So trigger a segfault to make BII runs into cxmon. We will poke around the guest OS memory from there.
 
