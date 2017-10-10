@@ -198,9 +198,22 @@ Again, because hexdump respects Intel platform little endianness. After do some 
 
 
 ## Patching
-After BII loads the ROM from file into memory, it patches the ROM in `PatchRom()` function from the file `src/rom_patches.cpp`.
+After BII loads ROM from file into memory, it patches ROM in `PatchRom()` function from file `src/rom_patches.cpp`.
 
-**TODO** add more
+Patching Macintosh ROM is a daunting task:
+
+1. You need to know M68K assembly and Macintosh driver.
+2. You need to find the right place to patch. This requires you have some basic understanding of ROM logic.
+3.  Because ROM is written in assembly, there is very limited room left to extend. 
+
+To tackle the first obstacle, you need to read a lot of documentation. Motorola 68K CPU programming reference, Inside Macintosh Volume I to VI, Apple technical note from archive.org are good resources.
+
+For the second one, you may get help from annotated disassembled ROM in [Mini vMac tool FDisasm](http://www.gryphel.com/c/minivmac/extras/fdisasm/index.html). So far there are only 64K, 128K and 256K ROM formatting information available. But it is far better than reading ROM by cxmon and radare2. It helped me [find the right spot to install emulated hard drive driver in 24-bit ROM](https://github.com/cebix/macemu/pull/136).
+
+The last puzzle is solved by the technique of adding undefined M68 instruction `0x71xx` in BII emulator. BII emulatior patches ROM driver with a set of new instructions. It replaces original driver installation step with BII internal `0x71xx` instruction trap. Like Apple A-trap, those undefined `0x71xx` instruction calling the core driver logic, which is implemented in C++ inside BII. In this way, it can easily squeeze new functionality in the limited ROM and also implement them in high level language.
+
+For technical details, this [commit](https://github.com/cebix/macemu/commit/f3895493ae16a38dbf6d9309bcc93da812ad69cf) shows an example of adding a new instruction that suspends BII CPU and traps into cxmon.
+
 
 
 ## Execution
