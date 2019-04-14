@@ -81,6 +81,18 @@ make -j 32
     3. I can run System **6.0.8**, **7.0.1** and **7.5.5**.
     4. The best compatible ROM is PERFORMA.ROM. Its MD5 hash is **af343f3f1362bf29cefd630687efaa25**
 
+## Raspbian
+
+* Configure
+
+```bash
+cd macemu/BasiliskII/src/Unix/
+make clean
+NO_CONFIGURE=1 ./autogen.sh
+./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk
+make
+```
+
 
 # Windows
 Add me.
