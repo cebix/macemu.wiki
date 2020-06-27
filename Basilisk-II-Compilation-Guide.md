@@ -8,10 +8,6 @@ Table of Contents
    * [Linux](#linux)
       * [64bit Fedora Linux on Intel](#64bit-fedora-linux-on-intel)
       * [Raspbian](#Raspbian)
-   * [Windows](#windows)
-   * [Virtualization](#virtualization)
-      * [Docker](#docker)
-      * [Vagrant](#vagrant)
 
 # Overview
 
@@ -23,12 +19,14 @@ I believe unless the project receives support from a corporation there is no way
 
 ## Intel Mac OS X
 
-I personally tested this in 2013 Intel iMac up to Sierra 10.12
+I personally tested this in 2013 Intel iMac up to Catalina 10.15.5.
+
+**NOTE:** Apple discontinued support for OpenGL in Mojave. So you must compile BII with SDL2. 
 
 * Requisite
 
     - XCode
-    - Use Macport get sdl and gtk2. 
+    - Use Macport get SDL2 and gtk2. 
 
 * Configure
 
@@ -36,15 +34,23 @@ I personally tested this in 2013 Intel iMac up to Sierra 10.12
 cd macemu/BasiliskII/src/Unix/
 make clean
 NO_CONFIGURE=1 ./autogen.sh
-./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk
+./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk --with-sdl2
 make -j 32
+```
+
+To build for 24 bit Macintosh ROM and run System 6, please use the following configure:
+
+```
+CFLAGS=-O0;CPPFLAGS=-O0 ./configure --with-esd=no --with-gtk=no --with-mon --x-includes=/opt/local/include --x-libraries=/opt/local/lib --enable-addressing=banks
 ```
 
 * Note
     1. JIT doesn't work in 64 bit.
-    2. slirp is not 64bit clean.I can't find anyway to use virtual network.
-    3. I can run System **6.0.8**, **7.0.1** and **7.5.5**.
-    4. The best compatible ROM is PERFORMA.ROM. Its MD5 hash is **af343f3f1362bf29cefd630687efaa25**
+    1. slirp is not 64bit clean.I can't find anyway to use virtual network.
+    1. I can emulate System **6.0.8**, **7.0.1** and **7.5.5**.
+    1. PERFORMA.ROM has been tested for System 7. Its MD5 hash is `af343f3f1362bf29cefd630687efaa25`.
+    1. Mac SE ROM has been tested for System 6. Its MD5 hash is `9fb38bdcc0d53d9d380897ee53dc1322`
+
 
 
 ## Power PC Mac 10.4 tiger
@@ -64,9 +70,11 @@ I personally tested this.
 
 * Requisite
 
-  - Get sdl and gtk2 develop library from Fedora repo
+  - Get sdl1 (or sdl2) and gtk2 develop library from Fedora repo
 
 * Configure
+
+By default, it is built for SDL1. Add `--with-sdl2` to enable SDL2 library build.
 
 ```bash
 cd macemu/BasiliskII/src/Unix/
@@ -76,11 +84,18 @@ NO_CONFIGURE=1 ./autogen.sh
 make -j 32
 ```
 
+To build for 24 bit Macintosh ROM and run System 6, please use the following configure:
+
+```
+CFLAGS=-O0;CPPFLAGS=-O0 ./configure --with-esd=no --with-gtk=no --with-mon --enable-addressing=banks
+```
+
 * Note
     1. JIT doesn't work in 64 bit.
-    2. slirp is not 64 bit clean. Use other methods for virtual networking. I tested that sheep_net module works up to kernel 4.11.
-    3. I can run System **6.0.8**, **7.0.1** and **7.5.5**.
-    4. The best compatible ROM is PERFORMA.ROM. Its MD5 hash is **af343f3f1362bf29cefd630687efaa25**
+    1. slirp is not 64 bit clean. Use other methods for virtual networking. I tested that sheep_net module works up to kernel 4.11.
+    1. I can emulate System **6.0.8**, **7.0.1** and **7.5.5**.
+    1. PERFORMA.ROM has been tested for System 7. Its MD5 hash is `af343f3f1362bf29cefd630687efaa25`.
+    1. Mac SE ROM has been tested for System 6. Its MD5 hash is `9fb38bdcc0d53d9d380897ee53dc1322`
 
 ## Raspbian
 
@@ -93,14 +108,3 @@ NO_CONFIGURE=1 ./autogen.sh
 ./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk
 make
 ```
-
-
-# Windows
-Add me.
-
-# Virtualization
-## Docker
-Add me.
-
-## Vagrant
-Add me.
