@@ -49,7 +49,7 @@ CFLAGS=-O0;CPPFLAGS=-O0 ./configure --with-esd=no --with-gtk=no --with-mon --x-i
     1. slirp is not 64bit clean.I can't find anyway to use virtual network.
     1. I can emulate System **6.0.8**, **7.0.1** and **7.5.5**.
     1. PERFORMA.ROM has been tested for System 7. Its MD5 hash is `af343f3f1362bf29cefd630687efaa25`.
-    1. Mac SE ROM has been tested for System 6. Its MD5 hash is `9fb38bdcc0d53d9d380897ee53dc1322`
+    1. Mac SE ROM has been tested for System 6. Its MD5 hash is `9fb38bdcc0d53d9d380897ee53dc1322`. A ROM patch was added to support emulated disk.
 
 
 
@@ -95,7 +95,7 @@ CFLAGS=-O0;CPPFLAGS=-O0 ./configure --with-esd=no --with-gtk=no --with-mon --ena
     1. slirp is not 64 bit clean. Use other methods for virtual networking. I tested that sheep_net module works up to kernel 4.11.
     1. I can emulate System **6.0.8**, **7.0.1** and **7.5.5**.
     1. PERFORMA.ROM has been tested for System 7. Its MD5 hash is `af343f3f1362bf29cefd630687efaa25`.
-    1. Mac SE ROM has been tested for System 6. Its MD5 hash is `9fb38bdcc0d53d9d380897ee53dc1322`
+    1. Mac SE ROM has been tested for System 6. Its MD5 hash is `9fb38bdcc0d53d9d380897ee53dc1322`. A ROM patch was added to support emulated disk.
 
 ## Raspbian
 
