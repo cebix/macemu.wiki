@@ -54,5 +54,5 @@ idlewait true
 Demo
 ====
 
-- [Demo scaling guest OS in Basilisk II with SDL2 for System 6](https://youtu.be/br5Hjt9F6X4)
-- [Demo System 6 ROM patch with arbitrary resolution](https://youtu.be/aXzM8t_u3zI)
+- [A screen cast demo of scaling guest OS in Basilisk II with SDL2 for System 6](https://youtu.be/br5Hjt9F6X4)
+- [A screen cast demo of System 6 ROM patch with arbitrary resolution](https://youtu.be/aXzM8t_u3zI)
