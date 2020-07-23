@@ -4,7 +4,7 @@ What
 BII has been enhanced its support for System 6.
 
 - Load System from a large emulated hard disk.
-- Set the guest OS screen resolution at any arbitrary combination. 
+- Set the guest OS screen resolution at any arbitrary combination rather than `512x342`.
 
 How
 ===
