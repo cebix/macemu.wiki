@@ -7,3 +7,5 @@
 ## [SheepShaver User Guide](http://www.emaculation.com/doku.php/sheepshaver)
 
 ## [Developer Guide](Developer-Guide)
+
+- [Basilisk II Compilation Guide](Basilisk-II-Compilation-Guide)
