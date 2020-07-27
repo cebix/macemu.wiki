@@ -34,7 +34,7 @@ I personally tested this in 2013 Intel iMac up to Catalina 10.15.5.
 cd macemu/BasiliskII/src/Unix/
 make clean
 NO_CONFIGURE=1 ./autogen.sh
-./configure --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk --with-sdl2
+./configure CFLAGS="-O3 -march=native" CXXFLAGS="-O3 -march=native" --enable-sdl-video --enable-sdl-audio --with-sdl2 --with-esd=no --with-gtk --with-mon --x-includes=/opt/local/include --x-libraries=/opt/local/lib --enable-addressing=banks
 make -j 32
 ```
 
@@ -43,7 +43,7 @@ To build for 24 bit Macintosh ROM and run System 6, please use the following con
 - Use X11 as back end
 
 ```
-CFLAGS=-O0;CPPFLAGS=-O0 ./configure --with-esd=no --with-gtk=no --with-mon --x-includes=/opt/local/include --x-libraries=/opt/local/lib --enable-addressing=banks
+./configure CFLAGS="-O3 -march=native" CXXFLAGS="-O3 -march=native" --disable-vosf --disable-jit-compiler --with-gtk=no --with-mon --enable-addressing=banks
 ```
 
 
