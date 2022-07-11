@@ -17,6 +17,27 @@ I believe unless the project receives support from a corporation there is no way
 
 # Mac OS X
 
+## Apple silicon Mac OS X
+
+I personally tested this in 2022 Mac Studio up to Monterey 12.4.
+
+* Requisite
+
+    - XCode
+    - Use Macport get SDL2 and gtk2. 
+    - Install [XQuartz](https://www.xquartz.org) 
+
+* Configure
+
+```bash
+make clean
+NO_CONFIGURE=1 ./autogen.sh
+./configure CFLAGS="-O3" CXXFLAGS="-O3" --enable-sdl-video --enable-sdl-audio --disable-vosf --disable-jit-compiler --with-x --with-gtk --with-mon --with-sdl2
+make -j 32
+```
+
+SDL2 is required. It can leverage Apple metal library to accelerate the graphics. 
+
 ## Intel Mac OS X
 
 I personally tested this in 2013 Intel iMac up to Catalina 10.15.5.
@@ -27,6 +48,7 @@ I personally tested this in 2013 Intel iMac up to Catalina 10.15.5.
 
     - XCode
     - Use Macport get SDL2 and gtk2. 
+    - Install [XQuartz](https://www.xquartz.org) 
 
 * Configure
 
@@ -38,14 +60,7 @@ NO_CONFIGURE=1 ./autogen.sh
 make -j 32
 ```
 
-To build for 24 bit Macintosh ROM and run System 6, please use the following configure:
-
-- Use X11 as back end
-
-```
-./configure CFLAGS="-O3 -march=native" CXXFLAGS="-O3 -march=native" --disable-vosf --disable-jit-compiler --with-gtk=no --with-mon --enable-addressing=banks
-```
-
+The configure can emulate for both System 6 and Mac OS 7.x.
 
 * Note
     1. JIT doesn't work in 64 bit.
@@ -59,7 +74,7 @@ To build for 24 bit Macintosh ROM and run System 6, please use the following con
 I personally tested this in my Apple iBook Laptop 14.1
 * Requisite
 
-    - XCode for tiger 10.4. It comes with installation DVD.
+    - XCode from Tiger 10.4. It comes with installation DVD.
     - Use Macport build git, gcc, sdl and gtk2. This will takes at least 2 days to compile the whole dependency libraries.
 
 TODO fill in more details.
