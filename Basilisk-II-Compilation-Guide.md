@@ -3,6 +3,7 @@ Table of Contents
 
    * [Overview](#overview)
    * [Mac OS X](#mac-os-x)
+      * [Apple silicon Mac OS X](#apple-silicon-mac-os-x)
       * [Intel Mac OS X](#intel-mac-os-x)
       * [Power PC Mac 10.4 tiger](#power-pc-mac-104-tiger)
    * [Linux](#linux)
